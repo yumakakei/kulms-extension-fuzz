@@ -96,7 +96,13 @@ import { preparedScript } from "./contexts.mjs";
 // せんでした"), a network that fails ("Failed to fetch"), an answer that is
 // not JSON (a SyntaxError of JSON.parse), a URL that is not one ("Invalid
 // URL") or a %-sequence that is not UTF-8 ("URI malformed"), which code that
-// reads data is there to meet.
+// reads data is there to meet. Neither is a SecurityError, though the DOM
+// words it so ("Failed to execute 'getImageData' on
+// 'CanvasRenderingContext2D': The canvas has been tainted by cross-origin
+// data.", as Chrome has it, and harness/canvas.mjs after it): it tells of the
+// browser's policy on what another origin's data may show, as the HTML
+// Standard throws it at a read of a canvas that is not origin-clean, which
+// code that reads images it does not control is there to meet.
 const SLIP = new RegExp([
   "Cannot read properties", "Cannot set properties", "Cannot create property", "Cannot destructure",
   "Cannot access '[^']*' before initialization", "Cannot add property", "Cannot assign to read only property",
@@ -111,6 +117,7 @@ const SLIP = new RegExp([
 ].join("|"));
 export const isSlip = (e) => {
   try {
+    if (e !== null && typeof e === "object" && e.name === "SecurityError") return false;
     return SLIP.test(typeof e === "string" ? e : String(e && e.message));
   } catch {
     return false;

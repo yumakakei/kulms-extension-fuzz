@@ -13,7 +13,8 @@
 # grew and kept as artifacts, and, given <crashes>, the inputs that failed in
 # it: the last run that fuzzed at all, which is one the schedule or a hand
 # started, and that passed or failed. Without such a run, or with nothing
-# kept, it says so and leaves the directories empty. fuzz.yml carries on from
+# kept, it says so and leaves the directories empty. An artifact the run kept
+# that cannot be downloaded stops it with an error. fuzz.yml carries on from
 # them; ci.yml counts what the corpora reach (ci/coverage.sh).
 #
 # A run keeps each target's corpus and failed inputs as artifacts of their
@@ -22,8 +23,8 @@
 # the targets' in one (fuzz-corpora, fuzz-crashes), a directory for each
 # target in it: this takes the targets' directories from whichever the run
 # has. --only takes the targets named (joined by commas) and leaves the
-# others alone, so that a job that fuzzes one target carries along nothing
-# that another grows.
+# others alone, fetching no other target's artifact, so that a job that
+# fuzzes one target carries along nothing that another grows.
 #
 # It needs gh, a token that may read the repository's actions (GH_TOKEN), and
 # the repository (GITHUB_REPOSITORY, which GitHub sets; elsewhere, the one gh
@@ -75,15 +76,56 @@ gather() {
   shopt -u nullglob
 }
 
-# With a pattern, gh puts each artifact in a directory of its own name, and
-# with the old name and the pattern given, whichever the run has.
-if gh run download "$last" --repo "$repo" --dir "$kept/corpora" --name fuzz-corpora --pattern 'fuzz-corpora-*'; then
+# The artifacts the run kept, by name, asked of the API before any is
+# fetched: an artifact the run did not keep (or that has expired) is told
+# apart from one whose download fails. Until 2026-12-06 a download that
+# failed was taken for an artifact not kept, and on 2026-12-03 and 2026-12-05,
+# when GitHub refused the downloads ("HTTP 503: Egress is over the account
+# limit"), the jobs of popup and of background-message fuzzed without the
+# inputs that had failed before, which still failed, and passed.
+names=$(gh api --paginate "repos/$repo/actions/runs/$last/artifacts" --jq '.artifacts[] | select(.expired | not) | .name')
+
+# Whether the artifact `name` is one of `kind` (fuzz-corpora, fuzz-crashes)
+# wanted: the old one of all the targets, or one of a target wanted.
+wanted() {
+  local name=$1 kind=$2 target
+  [ "$name" = "$kind" ] && return 0
+  target=${name#"$kind"-}
+  [ "$target" != "$name" ] || return 1
+  [ -z "$only" ] || [[ ",$only," == *",$target,"* ]]
+}
+
+# Fetches the artifacts of `kind` wanted, each into a directory of its own
+# name under `dir`, and says how many it fetched. A download that fails is
+# tried twice more, and then fails, which stops the script (set -e, the count
+# being taken into a variable): a job must not go on without what the run
+# kept for it.
+fetch() {
+  local kind=$1 dir=$2 name try count=0
+  while IFS= read -r name; do
+    if [ -z "$name" ] || ! wanted "$name" "$kind"; then continue; fi
+    for try in 1 2 3; do
+      if gh run download "$last" --repo "$repo" --dir "$dir/$name" --name "$name" >&2; then break; fi
+      if [ "$try" -eq 3 ]; then
+        echo "error: the artifact $name of run $last could not be downloaded; the job stops rather than go on without it" >&2
+        exit 1
+      fi
+      sleep $((try * 30))
+    done
+    count=$((count + 1))
+  done <<< "$names"
+  echo "$count"
+}
+
+fetched=$(fetch fuzz-corpora "$kept/corpora")
+if [ "$fetched" -gt 0 ]; then
   gather "$kept/corpora" "$corpora"
 else
   echo "Run $last kept no corpus: the corpus starts from the seed inputs."
 fi
 if [ -n "$crashes" ]; then
-  if gh run download "$last" --repo "$repo" --dir "$kept/crashes" --name fuzz-crashes --pattern 'fuzz-crashes-*'; then
+  fetched=$(fetch fuzz-crashes "$kept/crashes")
+  if [ "$fetched" -gt 0 ]; then
     gather "$kept/crashes" "$crashes"
   else
     echo "Run $last kept no inputs that failed."

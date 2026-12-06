@@ -71,6 +71,7 @@ specification: the GNU General Public License, version 3 or any later version
 | [B30](#b30) | 低 | 授業資料のツリーのキャッシュを 20 件に抑える処理が，項目の形を確かめず，TypeError を捕まえて黙って続ける | ファズ・読解 | 対応中（[fix/tree-cache-prune](https://github.com/yumasansansan/kulms-extension/tree/fix/tree-cache-prune)） | |
 | [B31](#b31) | 低 | TOTP の登録補助が，QR を読めないときに `javascript:` のリンクを押し，拡張の CSP に拒まれてエラーになる | ブラウザ・再現 | 対応中（[fix/totp-register-fallback](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-register-fallback)） | |
 | [B32](#b32) | 低 | TA 採点支援が，ページの sessionStorage に置いた状態の時刻を確かめず，数にできない値で状態の表示を止める | 読解・再現 | 対応中（[fix/grading-cache-time](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-cache-time)） | |
+| [B33](#b33) | 低 | background の TOTP のシークレットの保存が，文字列でない値を文字列にして保存し，文字列にできない値では例外を受けて警告する | ファズ・再現 | 未着手 | |
 | [P1](#p1) | **高** | 課題取得の N+1 と，タブごとの短い間隔での再取得（LMS への負荷） | 読解 | 未着手 | [#32](https://github.com/Radian0523/kulms-extension/issues/32), [#27](https://github.com/Radian0523/kulms-extension/issues/27) |
 | [P2](#p2) | 中 | フォルダ自動展開が，ページ全体の POST を最大 30 回直列に行い，開かないフォルダを何度も要求し直す | 読解・ファズ | 対応中（一部：[fix/expand-folders-once](https://github.com/yumasansansan/kulms-extension/tree/fix/expand-folders-once)） | [#62](https://github.com/Radian0523/kulms-extension/issues/62) |
 | [P3](#p3) | 中 | `document.body` 全体を監視する MutationObserver が多く，重い | 読解 | 未着手 | |
@@ -192,7 +193,7 @@ specification: the GNU General Public License, version 3 or any later version
   - `{action: "fetchTextbooks", siteId: {toString: 0}}`（`String()` が変換できない．ファズ対象 `background-message` が見つけた）
 - 影響: 送信できるのは拡張の文脈に限られるため，堅牢化の範囲の問題である．
 - 直し方: メッセージの形を確かめる．オブジェクトであること，`type` と文字列の項目が文字列であること．`String()` で受けるだけでは足りない（`toString` が関数でないオブジェクトでは，`String()` も例外を投げる）．
-- 対応: メッセージが無いときと，`type` が文字列でないときは，関係のないメッセージとして扱う．`fetchTextbooks` の項目は，文字列でなければ空として扱う（[fix/message-shape](https://github.com/yumasansansan/kulms-extension/tree/fix/message-shape)）．2026-10-25 に上流へ PR を送った（[#84](https://github.com/Radian0523/kulms-extension/pull/84)）．2026-10-27 に上流に取り込まれた（[`3e98079`](https://github.com/Radian0523/kulms-extension/commit/3e9807953b3d6fdc7b345414b0291e8a36dad097)）．
+- 対応: メッセージが無いときと，`type` が文字列でないときは，関係のないメッセージとして扱う．`fetchTextbooks` の項目は，文字列でなければ空として扱う（[fix/message-shape](https://github.com/yumasansansan/kulms-extension/tree/fix/message-shape)）．2026-10-25 に上流へ PR を送った（[#84](https://github.com/Radian0523/kulms-extension/pull/84)）．2026-10-27 に上流に取り込まれた（[`3e98079`](https://github.com/Radian0523/kulms-extension/commit/3e9807953b3d6fdc7b345414b0291e8a36dad097)）．TOTP の処理の `secret` の型は，この修正に含まれていなかった（B33）．
 - テスト: `tests/background.test.mjs` の「S7」．
 
 ### S8
@@ -653,6 +654,20 @@ specification: the GNU General Public License, version 3 or any later version
 - 対応: 項目の時刻は，数であるときに限りその値を使い，それ以外は 0 とみなすようにした（[fix/grading-cache-time](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-cache-time)）．有限でない数（JSON は `1e400` を Infinity として返す）は，返却からの時間の比較が偽になるので，返却した状態として残らない．ほかの欄は，比較と JSON への書き出しにしか使われず，止まらないため，揃えていない．
 - テスト: `fuzz/known/grading-pages/B32-cached-at-unconvertible`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/grading-ta.test.mjs` の「B32」（自分の `toString` を持つオブジェクト，それを含む配列，数でない文字列の時刻）．時刻が有限の数でなければ 0 とみなす仮の修正を当てた拡張では，どちらも通ることを確かめた．
 
+### B33
+**background の TOTP のシークレットの保存が，文字列でない値を文字列にして保存し，文字列にできない値では例外を受けて警告する**（低・ファズ・再現）
+
+- 場所: [background.js:741-745](https://github.com/Radian0523/kulms-extension/blob/3e9807953b3d6fdc7b345414b0291e8a36dad097/background.js#L741-L745)（`kulms-totp-save` の処理），[:626-648](https://github.com/Radian0523/kulms-extension/blob/3e9807953b3d6fdc7b345414b0291e8a36dad097/background.js#L626-L648)（`saveTotpSecret()`），[:709-721](https://github.com/Radian0523/kulms-extension/blob/3e9807953b3d6fdc7b345414b0291e8a36dad097/background.js#L709-L721)（`encryptSecret()`），[:746-750](https://github.com/Radian0523/kulms-extension/blob/3e9807953b3d6fdc7b345414b0291e8a36dad097/background.js#L746-L750)（`kulms-totp-load` の処理）
+- 何が起きるか: background の TOTP のメッセージの処理は，`kulms-totp-save` の `secret` を，型を確かめずに `saveTotpSecret()` に渡し，`encryptSecret()` は `TextEncoder` でそれを符号化する．`TextEncoder.encode()` の引数は Web IDL の USVString なので，文字列でない値は文字列に変えられる [[Encoding]](#参考文献)．
+  - `secret` が無いと空文字列を保存する．読み出しの処理は空のシークレットを「無い」と答えるので，保存してあったシークレットは消える．
+  - null，数，真偽値，オブジェクト，配列は，その文字列（`"null"`，`"7"`，`"true"`，`"[object Object]"`，`"1,2"`）として保存され，保存してあったシークレットはそれに置き換わる．
+  - `toString` を関数でない値として自分に持つオブジェクトや，それを含む配列（JSON はそれを返せる）は文字列にできず，TypeError になる [[ECMA-262]](#参考文献)．処理の catch がそれを受け，エラーで答えて警告する．保存してあったシークレットは残る．
+  - 拡張のどの部分も，文字列でないシークレットは送らない．起きるのは形の崩れたメッセージのときであり，S7 と同じ種類である（S7 の修正の #84 は，TOTP の処理には及んでいない）．保存してあったシークレットが消えたり置き換わったりすると，ログインのコードの自動入力が止まり，ワンタイムパスワードの再設定が要る．
+- 根拠: ファズ対象 `background-message` が，2026-11-29 の毎日のファジング（46322624408）で，シークレットが自分の `toString` を持つオブジェクトであるメッセージで見つけた．保存される値は，ハーネスで型ごとにメッセージを送って確かめた（2026-12-06）．
+- 直し方: `kulms-totp-save` は，`secret` が文字列であるときに限り保存し，それ以外はエラーで答えて，保存してあるものを変えない．S6 の直し方（コードを作れないシークレットを保存しない）を background でも行えば，空文字列などもあわせて防げる．
+- 対応: 未着手．
+- テスト: `fuzz/known/background-message/B33-secret-unconvertible`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/totp.test.mjs` の「B33」（無い，null，数，真偽値，オブジェクト，配列，文字列にできないオブジェクトのいずれも保存せず，保存してあるシークレットを残すこと）．
+
 ## 速度・負荷
 
 ### P1
@@ -974,6 +989,7 @@ JS はメモリ安全であるため，ASan や MSan が検出する種類の不
 | B31 | `totp-register` | 登録補助の `getSecretFromPageText()` が押すリンクの `javascript:` の URL への移動（Chrome が拡張の CSP で拒むもの）を数えない |
 | B18 | `grading-pages` | B24 も開いている間，採点画面の要素に置く提出の ID と提出日時のうち，文字列にできない値を，文字列にできるオブジェクト（`{}`）に置き換える（ブリッジがそのまま渡し，grading-ta.js がキーや文字列にして投げるもの） |
 | B32 | `grading-pages` | ページの sessionStorage に，ページの上で返却した提出の項目（種類が `returned`，出どころが `localReturn`）で時刻が数にできない値のものを含む状態を置く入力は，流さない（初めに置くときも，途中で書くときも） |
+| B33 | `background-message` | 文字列にできない値をシークレットとして保存させるメッセージは，流さない |
 
 S2，S8，S9 の正規表現は，以前は入力を切って避けていた（サイト情報のページを 512 バイト，KULASIS のページを 16,384 バイトで）．現在は入力を切らず，正規表現のみを線形のエンジンに移す．線形のエンジンは同じ一致を入力長に比例する時間で見つけるので，ほかの部分の遅さは，そのまま数えて判定できる．
 
@@ -1105,6 +1121,16 @@ S2，S8，S9 の正規表現は，以前は入力を切って避けていた（�
 - 2026-11-01 に，依存関係を `pnpm update --recursive --latest` で上げた（eslint 10.14.0，eslint-plugin-regexp 3.3.2，fake-indexeddb 6.2.7，recheck 4.6.2．ロックファイルでは，jsdom が使う @asamuzakjp/dom-selector 10.0.5 や undici 8.12.3，Jazzer.js が計装に使う @babel の各パッケージも上がった）．jsdom は 30.1.3 のままである．package.json で版を 1 つに書いているが，`--latest` はそうした版も上げる（2026-10-20 には 30.1.2 から 30.1.3 に上げた）．30.1.3 が最新版だったので，変わらなかった．上げた後も，lint が通り，canary は埋めたバグを見つけ，テスト一式（318 件）に失敗は無く，上流の設定での ESLint も，エラー 0 件，警告 53 件のままであった．
   - 同日，未着手の発見のうち，B13，B14，B27，B28 と B29，B30，S3，P6（一部）の修正ブランチを作った（各節の「対応」と，上の修正ブランチの確かめの表）．相談が要りそうなもの（B13 など）も修正ブランチを作り，相談は PR の中で行う．B13 と S3 にはテストが無かったので，`tests/background.test.mjs` と `tests/totp.test.mjs` に加え，B14 にはブラウザと同じ符号化を確かめるテストを加えた（いずれも todo）．
   - 修正ブランチの確かめの `git merge-tree` が，コミットの無いブランチでは空回りしていた．ブランチの名前は main と同じコミットを指すので，名前で合わせると main と main を比べることになる．ステージした内容から，参照を作らない一時的なコミットを作って合わせ直した．B32 の fix/grading-cache-time を含む 7 本は，結果として新たな衝突を生じなかったが，S3 の修正は fix/storage-full と fix/validate-totp-secret とで衝突する．
+- 2026-12-06 に，依存関係を上げた．`pnpm update --recursive --latest` で eslint 10.16.0，eslint-plugin-regexp 3.3.3，fake-indexeddb 6.2.9，fast-check 4.11.0，globals 17.15.0 などに上げ，版を 1 つに書いている jsdom も 31.0.1 に上がった．間接の依存の tar は 7.5.24 になった（Dependabot の PR #1 と同じ版）．CI の actions/upload-artifact は，コミットのハッシュで v7.0.2 に固定し直した．jsdom 31 での 3 つの変更に，ハーネスを合わせた．
+  - スクリプト要素の準備が `_eval()` から `_prepare()` に移り，種類の文字列と「すでに始まった」の印が，jsdom の外から見えなくなった．先読みの規則を読むハーネスの準備の模型を `_prepare()` に掛け直し，種類の文字列は HTML 標準の手順をハーネスで書いた．スクリプトを動かさない解析（innerHTML など）で作ったスクリプトに jsdom が付ける印（`_markAsAlreadyStarted()`）も写した．
+  - 構築の直後の文書は，jsdom 30 では「loading」であったが，jsdom 31 では解析を構築のうちに終えて「interactive」になる．どちらでも DOMContentLoaded は後の仕事として出る．ハーネスの `openPopup()` は「interactive」を DOMContentLoaded が済んだものと読んで自分でも出していたので，popup.js の初期化が 2 度走り，シークレットの保存や QR の読み取りが 2 度起きた．文書が complete のときに限り出すようにした．
+  - CSSOM の記述子のインターフェイス（CSSFontFaceDescriptors，CSSPageDescriptors など）と CSSPseudoElement が加わった．仕事を数える規則を加えた．
+- 2026-11-15 から 12-05 まで，毎日のファジング（`c8edbef` のまま）が，popup と background-message で止まっていた．
+  - popup（11-15 の 43767060877 から）は，ポップアップの QR の読み取りが，別のオリジンのデータで汚れたキャンバスの `getImageData()` の SecurityError を受けたことを，検出器が捕まえられたプログラムの誤りとした．拡張は設計どおりにこれを受けて次へ進んでおり，誤っていたのは検出器の判定である．ハーネスのキャンバスは Chrome の文言（Failed to execute …）で投げ，判定はその文言を誤りとみなしていた．SecurityError は，取得の失敗と同じく，別のオリジンのものを読むコードが備えるべきものなので，誤りとみなさないようにし，テストを加えた．
+  - background-message（11-29 の 46322624408 から）は，B33 を見つけた．避けるようにし，既知の入力とテストを加えた．
+  - 12-03 と 12-05 の朝の回は通ったが，直ったからではなかった．前の回の成果物の取得を GitHub が断り（HTTP 503: Egress is over the account limit），`ci/carry-over.sh` がそれを「何も残していない」と取り違えたため，前に止まった入力を再生しなかった．取得の失敗では 3 度まで試し，それでも取れなければジョブを止めるようにした．あわせて，対象ごとのジョブは自分の対象の成果物だけを取るようにした（取得の量は約 14 分の 1 になる）．
+- 2026-11-01 に push した `c885e39` の CI は，カバレッジのジョブで止まった．シード `many-books` の時間が，数えた仕事より速く伸びたと判定された（次の push では通った）．カバレッジを数えると，コードの遅くなり方が一様でなくなる．このジョブのテスト一式でも，コーパスの再生と同じく，時間の判定を外すようにした．
+  - これらの後，テスト一式（326 件．210 件が通り，116 件が todo）に失敗は無く，lint が通り，canary は埋めたバグを見つけた．止まっていた 2 つの入力（popup は 43767060877 から引き継がれたもの，background-message は 47582436774 のもの）は通り，B33 を一覧から外すと background-message の入力は止まる．popup と background-message を各 60 秒（903 回と 1,909 回）ファジングして，失敗はなかった（Node 26.14.0，時間の判定は外した）．
 
 ## カバレッジ
 
@@ -1150,7 +1176,7 @@ S2，S8，S9 の正規表現は，以前は入力を切って避けていた（�
 ## このリポジトリの方針
 
 - kulms-extension は fork（[yumasansansan/kulms-extension](https://github.com/yumasansansan/kulms-extension)）を submodule `kulms-extension/` として持つ．修正はこの fork のブランチで行い，上流（[Radian0523/kulms-extension](https://github.com/Radian0523/kulms-extension)）へ PR を出す．
-- このリポジトリのパッケージ管理は pnpm で，Node も pnpm も最新版を使う（2026-10-06 の検証は Windows 11 で Node 26.10.0 と pnpm 12.9.1，2026-10-12 の検証は Ubuntu 26.04 で Node 26.11.1 と pnpm 12.11.2，2026-10-20 の検証は Ubuntu 26.10 で Node 26.12.0 と pnpm 12.14.0，2026-11-01 の検証は Ubuntu 26.10 で Node 26.13.0 と pnpm 12.16.1）．pnpm の版は `package.json` で固定しない（`packageManager` を書かない）．上流は bun を使うが，このリポジトリでは不要．
+- このリポジトリのパッケージ管理は pnpm で，Node も pnpm も最新版を使う（2026-10-06 の検証は Windows 11 で Node 26.10.0 と pnpm 12.9.1，2026-10-12 の検証は Ubuntu 26.04 で Node 26.11.1 と pnpm 12.11.2，2026-10-20 の検証は Ubuntu 26.10 で Node 26.12.0 と pnpm 12.14.0，2026-11-01 の検証は Ubuntu 26.10 で Node 26.13.0 と pnpm 12.16.1，2026-12-06 の検証は Ubuntu 26.10 で Node 26.14.0 と pnpm 12.26.0）．pnpm の版は `package.json` で固定しない（`packageManager` を書かない）．上流は bun を使うが，このリポジトリでは不要．
 - このリポジトリのファイルは GPL-3.0-or-later とし，ADLplug-Next と同じ形の SPDX ヘッダを各ファイルの先頭に付ける．コメントを書けないファイルは `REUSE.toml` で指定し，REUSE 仕様 [[REUSE]](#参考文献) に適合させる（CI で `reuse lint` を掛ける）．submodule の kulms-extension は上流の MIT のまま．
 
 ## 参考文献

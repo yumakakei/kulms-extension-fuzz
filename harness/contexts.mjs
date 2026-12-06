@@ -155,30 +155,42 @@ DocumentImpl.prototype.encodingParseAURL = function (input) {
 // of which jsdom runs classic scripts alone (and runs none here, its
 // runScripts being "outside-only"), kept for what the detectors look at
 // (harness/detectors.mjs): a script starts once, on the events on which jsdom
-// prepares one (_eval(): it becomes connected, a child is inserted in it
+// prepares one (_prepare(): it becomes connected, a child is inserted in it
 // while it is connected, its src is set while it is connected, the parser is
 // done with it), when it is connected, has a src or a text, and its type
-// string (_getTypeString(), stripped of ASCII whitespace) is a script type:
-// a JavaScript MIME type essence (classic), "module", "importmap" or
-// "speculationrules", each matched ASCII case-insensitively. A script of
-// speculation rules without a src is read then, its text against the
-// document's base URL then, into the rule set the browser follows; changing
-// its text or its type later changes nothing, its removal unregisters the
-// rule set and lets it start again, and a copy of it has started and has no
-// rule set (its cloning steps copy "already started" alone). One with a src
-// has none: the standard fires an error at it.
+// string is a script type: a JavaScript MIME type essence (classic),
+// "module", "importmap" or "speculationrules", each matched ASCII
+// case-insensitively. The type string is the standard's, which jsdom keeps to
+// itself since jsdom 31: the type attribute stripped of ASCII whitespace,
+// else "text/" and the language attribute, and "text/javascript" where the
+// one is empty or both are missing. A script that the parser marks as
+// started (_markAsAlreadyStarted(): one made by a parsing that runs no
+// script, as innerHTML and DOMParser do, or one the input ends in before its
+// end tag) never starts. A script of speculation rules without a src is read
+// then, its text against the document's base URL then, into the rule set the
+// browser follows; changing its text or its type later changes nothing, its
+// removal unregisters the rule set and lets it start again, and a copy of it
+// has started and has no rule set (its cloning steps copy "already started"
+// alone). One with a src has none: the standard fires an error at it.
 const JAVASCRIPT_TYPES = ["application/ecmascript", "application/javascript", "application/x-ecmascript", "application/x-javascript", "text/ecmascript", "text/javascript", "text/javascript1.0", "text/javascript1.1", "text/javascript1.2", "text/javascript1.3", "text/javascript1.4", "text/javascript1.5", "text/jscript", "text/livescript", "text/x-ecmascript", "text/x-javascript"];
 const ScriptImpl = createRequire(import.meta.url)("jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js").implementation;
 const prepared = new WeakMap(); // a script's impl → { type, rules: { text, base } or null }, while it has started
+const neverStarts = new WeakSet(); // a script's impl that the parser marked as started
 const asciiLowercase = (s) => s.replace(/[A-Z]/g, (c) => c.toLowerCase());
+function typeString(impl) {
+  const type = impl.getAttributeNS(null, "type");
+  const language = impl.getAttributeNS(null, "language");
+  if (type === "" || (type === null && !language)) return "text/javascript";
+  return type !== null ? type.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, "") : `text/${language}`;
+}
 function scriptType(impl) {
-  const t = asciiLowercase(impl._getTypeString());
+  const t = asciiLowercase(typeString(impl));
   if (JAVASCRIPT_TYPES.includes(t)) return "classic";
   return ["module", "importmap", "speculationrules"].includes(t) ? t : null;
 }
-const prepareScript = ScriptImpl.prototype._eval;
-ScriptImpl.prototype._eval = function () {
-  if (!prepared.has(this) && this.isConnected) {
+const prepareScript = ScriptImpl.prototype._prepare;
+ScriptImpl.prototype._prepare = function (...args) {
+  if (!prepared.has(this) && !neverStarts.has(this) && this.isConnected) {
     const src = this.hasAttributeNS(null, "src");
     const text = this.text;
     const type = scriptType(this);
@@ -186,7 +198,12 @@ ScriptImpl.prototype._eval = function () {
       prepared.set(this, { type, rules: type === "speculationrules" && !src ? { text, base: this._ownerDocument.baseURLSerialized() } : null });
     }
   }
-  return Reflect.apply(prepareScript, this, []);
+  return Reflect.apply(prepareScript, this, args);
+};
+const markStarted = ScriptImpl.prototype._markAsAlreadyStarted;
+ScriptImpl.prototype._markAsAlreadyStarted = function (...args) {
+  neverStarts.add(this);
+  return Reflect.apply(markStarted, this, args);
 };
 const removeScript = ScriptImpl.prototype._removingSteps;
 ScriptImpl.prototype._removingSteps = function (...args) {
@@ -197,6 +214,7 @@ const cloneScript = ScriptImpl.prototype._cloningSteps;
 ScriptImpl.prototype._cloningSteps = function (copy, ...args) {
   const p = prepared.get(this);
   if (p) prepared.set(copy, { type: p.type, rules: null });
+  if (neverStarts.has(this)) neverStarts.add(copy);
   return cloneScript ? Reflect.apply(cloneScript, this, [copy, ...args]) : undefined;
 };
 
@@ -1020,11 +1038,15 @@ export function openPopup(browser, { net = new Net(), prepare, clock = null } = 
   const context = browser.register({ kind: "popup", url, net });
   const w = openWindow(browser, context, read("popup.html"), url, clock);
   if (prepare) prepare(w);
-  const loading = w.document.readyState === "loading";
+  // popup.js waits for DOMContentLoaded, which comes after the page's scripts
+  // have run (the end of parsing, HTML §13.2.7). jsdom fires it on a task
+  // after the one that makes the window, the document being "loading" then
+  // (jsdom 30) or already "interactive", parsed whole (jsdom 31), so the
+  // scripts, run here, are in time for it. A document that is complete has
+  // had it, and the scripts are sent it.
+  const contentLoaded = w.document.readyState === "complete";
   for (const rel of ["vendor/qrcode-gen.js", "popup.js"]) run(context, rel);
-  // popup.js waits for DOMContentLoaded; it gets it, whether or not jsdom
-  // sent it before the script ran.
-  if (!loading) w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+  if (contentLoaded) w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
   return context;
 }
 

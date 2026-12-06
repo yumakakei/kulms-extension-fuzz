@@ -717,6 +717,7 @@ export const WEB = {
   "CSSRule.prototype.cssText (get)": (self, a, r) => units(r),
   "CSSRule.prototype.cssText (set)": NOTHING, // does nothing, as CSSOM says
   "CSSRule.prototype.type (get)": NOTHING,
+  "CSSPseudoElement.prototype.type (get)": NOTHING, // the pseudo-element's name, as CSS Pseudo-Elements has it
   "CSSStyleSheet.prototype.replace": (self, [text]) => textUnits(text),
   "StyleSheet.prototype.href (get)": NOTHING,
   "StyleSheet.prototype.title (get)": NOTHING,
@@ -794,9 +795,12 @@ function family(iface, member, kind) {
   if (/^(?:XMLHttpRequest|WebSocket|HTMLDialogElement)$/.test(iface) && kind === "value") return null;
   // Event handler attributes: a function kept.
   if (/^on/.test(member) && kind !== "value") return null;
-  // CSS properties of a declaration block (CSSOM): the block gone through to
-  // find the property; set as setProperty() does.
-  if (iface === "CSSStyleProperties" || iface === "CSS2Properties") {
+  // CSS properties of a declaration block (CSSOM), and the descriptors of the
+  // blocks of at-rules (CSSFontFaceDescriptors, CSSPageDescriptors and the
+  // like, which jsdom has since jsdom 31: CSSStyleDeclaration's subclasses,
+  // whose attributes get and set as the properties' do): the block gone
+  // through to find the property; set as setProperty() does.
+  if (iface === "CSSStyleProperties" || iface === "CSS2Properties" || /^CSS.*Descriptors$/.test(iface)) {
     if (kind === "get") return (self) => self.length;
     if (kind === "set") return WEB["CSSStyleDeclaration.prototype.setProperty"] && ((self, [v]) => nullAsEmpty(v) + self.length + units(self.cssText) + (ownerOf.has(self) ? mutated(ownerOf.get(self)) : 0));
   }

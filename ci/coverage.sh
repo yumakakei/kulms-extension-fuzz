@@ -18,7 +18,11 @@
 # ends, how often each function and each block of every script it ran was
 # entered (harness/coverage.mjs). The tests run as package.json has them, each
 # test file in a process of its own, and the known inputs each in one of
-# their own beneath it. A target's corpus, with the target's seeds, is
+# their own beneath it, but for the time of the rungs, which is not looked
+# at: V8's counting slows the code down unevenly, on a runner whose noise
+# nothing has measured, and on 2026-11-01 it made a seed's time grow faster
+# than its counted work (tests/ judge it everywhere else). A target's corpus,
+# with the target's seeds, is
 # replayed (fuzz/replay.mjs) with the settings of the fuzzing in CI, where the
 # time of the rungs is not looked at, in lots of a few inputs, each lot in a
 # process of its own, as many lots at once as the machine has room for
@@ -142,7 +146,7 @@ if [ "$report_only" -eq 0 ]; then
   echo "kulms-extension at $(git -C kulms-extension log -1 --format='%h %s')"
 
   echo "== the tests, counting what they reach"
-  NODE_V8_COVERAGE="$PWD/$raw/tests" node --test "tests/**/*.test.mjs" || status=$?
+  KULMS_FUZZ_NOISE=Infinity NODE_V8_COVERAGE="$PWD/$raw/tests" node --test "tests/**/*.test.mjs" || status=$?
 
   if [ -n "$corpora" ]; then
     echo "== the corpora, $chunk inputs to a process, $at_once at once, each with a heap of $share_mb MiB"

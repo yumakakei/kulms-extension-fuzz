@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import vm from "node:vm";
 import fc from "fast-check";
-import { Browser, Clock, contentScriptsFor, idle, installCanvas, openBackground, openPopup, openTab, until } from "../harness/index.mjs";
+import { Browser, Clock, contentScriptsFor, idle, installCanvas, openBackground, openPopup, openTab, until, watch } from "../harness/index.mjs";
 import { cached, openCoursePage, openPanel } from "./lms.mjs";
 
 const OTP_PAGE = '<!doctype html><html><head></head><body><form id="login"><input id="password_input"></form></body></html>';
@@ -328,6 +328,27 @@ test("B22: the background saves a secret of 200,000 characters, and loads it", {
   assert.ok(loaded.secret === secret, "the secret loaded is not the one saved");
 });
 
+// B33: what the TOTP message handler does with a secret that is not a string,
+// which no part of the extension sends but a message can hold: none, null, a
+// number, true, an object and an array, which become text ("", "null", "7",
+// "true", "[object Object]", "1,2") and are saved so, and an object of its
+// own toString (JSON gives an object one only by that key), which cannot
+// become text, on which the handler throws and warns. None is a secret, and
+// the one the store holds stays.
+test("B33: the background saves a TOTP secret only when it is a string, and keeps the one it holds", { todo: "B33: the handler hands whatever the secret is to TextEncoder: it saves what a value comes to as text, and throws on one that cannot become text" }, async (t) => {
+  const ext = await extension();
+  t.after(() => ext.browser.close());
+  await ext.browser.deliver(ext.popup, [ext.bg], { type: "kulms-totp-save", secret: "JBSWY3DPEHPK3PXP" });
+  for (const secret of [undefined, null, 7, true, {}, [1, 2], { toString: 0 }]) {
+    const message = { type: "kulms-totp-save" };
+    if (secret !== undefined) message.secret = secret;
+    const saved = await ext.browser.deliver(ext.popup, [ext.bg], message);
+    assert.ok(saved.ok !== true, `${JSON.stringify(message)} was saved`);
+    const loaded = await ext.browser.deliver(ext.popup, [ext.bg], { type: "kulms-totp-load" });
+    assert.equal(loaded.secret, "JBSWY3DPEHPK3PXP", JSON.stringify(message));
+  }
+});
+
 // What an older version of the extension left: the secret in plain text in
 // chrome.storage.local, which the background moves into its encrypted store
 // when the extension is updated (runtime.onInstalled).
@@ -406,6 +427,36 @@ test("the popup's scan reads the secret of a QR code on the page of the active t
   await idle();
   assert.equal(popup.document.getElementById("totp-input").value, "JBSWY3DPEHPK3PXP");
   assert.deepEqual(browser.injected.map((i) => (i.files ? i.files.join() : typeof i.func)), ["vendor/jsqr.min.js", "function"]);
+  assert.deepEqual(browser.errors, []);
+});
+
+// The popup's scan where the page's QR code is on a canvas that data of
+// another origin tainted: getImageData() throws a SecurityError there (the
+// HTML Standard, harness/canvas.mjs), which the scan catches and goes on
+// from, as it means to. The detectors take that for no slip of the code
+// (harness/detectors.mjs; the daily run 43767060877 stopped on it).
+test("the popup's scan of a canvas that data of another origin tainted finds nothing, and its catch is no slip", async (t) => {
+  const browser = new Browser();
+  t.after(() => browser.close());
+  openBackground(browser);
+  const tab = openTab(browser, {
+    url: "https://auth.iimc.kyoto-u.ac.jp/user/index.php?app=qrsecret",
+    html: '<body><canvas id="qr" width="20" height="20"></canvas></body>',
+    scripts: [],
+    prepare: (w) => {
+      installCanvas(w, { pixelsOf: () => null, drawn: (c) => (c.id === "qr" ? { data: new Uint8ClampedArray(20 * 20 * 4), foreign: true } : null) });
+    },
+  });
+  browser.standIns["vendor/jsqr.min.js"] = (w) => {
+    w.jsQR = () => ({ data: "otpauth://totp/KULMS?secret=JBSWY3DPEHPK3PXP" });
+  };
+  const watcher = watch(tab);
+  const popup = openPopup(browser);
+  await idle();
+  popup.document.getElementById("totp-qr-btn").click();
+  await idle();
+  assert.equal(popup.document.getElementById("totp-input").value, "");
+  assert.deepEqual(watcher.check().filter((p) => p.startsWith("a slip the extension caught")), []);
   assert.deepEqual(browser.errors, []);
 });
 

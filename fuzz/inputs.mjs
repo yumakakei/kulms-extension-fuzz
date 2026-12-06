@@ -744,6 +744,24 @@ export const INPUTS = [
     },
   },
   {
+    // The popup asks the background to save a TOTP secret that is an object
+    // of its own toString (JSON gives an object one only by that key), which
+    // cannot be made a string (daily run 46904620875 came upon the like).
+    file: "known/background-message/B33-secret-unconvertible",
+    plan: (w) => {
+      w.int(0, 2, 2);
+      w.int(0, 3, 1); w.int(0, 4, 0);
+      w.bool(true); w.bool(false); value(w, { toString: 0 });
+    },
+    expect: {
+      from: "popup",
+      message: { type: "kulms-totp-save", secret: { toString: 0 } },
+      body: utf8(""),
+      replies: Array.from({ length: 5 }, () => ok("text/html", utf8(""))),
+      stored: null,
+    },
+  },
+  {
     // pages.json is [null, { tools: [the Site Info tool] }].
     file: "known/site-contact/B20-null-page",
     plan: (w) => {

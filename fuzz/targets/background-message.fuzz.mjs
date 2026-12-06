@@ -52,7 +52,7 @@
 // or an answer that is not JSON, which the catching is there for.
 import vm from "node:vm";
 import { Browser, Net, aside, idle, openBackground, openPopup, openTab, uncounted, watch } from "../../harness/index.mjs";
-import { answer, brief, bytes, calibrate, fail, json, judge, ladder, open, provider, seen, string, value, warnings } from "../lib.mjs";
+import { answer, brief, bytes, calibrate, fail, json, judge, ladder, open, provider, seen, string, unconvertible, value, warnings } from "../lib.mjs";
 
 const LMS = "https://lms.gakusei.kyoto-u.ac.jp";
 let replies = [];
@@ -116,6 +116,12 @@ function utf8Length(v) {
 const savesLongSecret = (m) => m !== null && typeof m === "object" && m.type === "kulms-totp-save" &&
   m.secret !== undefined && utf8Length(m.secret) > LONG_SECRET;
 
+// Known: B33 (docs/findings.md). Whether the message has the background save
+// a secret that cannot be made a string (unconvertible() of lib.mjs): the
+// TOTP message handler passes whatever the secret is to TextEncoder, which
+// throws on it, and the handler warns of the TypeError.
+const savesUnconvertible = (m) => m !== null && typeof m === "object" && m.type === "kulms-totp-save" && unconvertible(m.secret);
+
 // Where background.js keeps the TOTP secret: its IndexedDB database, and the
 // key of chrome.storage.local an older version kept the ciphertext in.
 const TOTP_DB = "kulms-totp-db";
@@ -158,6 +164,10 @@ async function run(data) {
   // LONG_SECRET is saved, by the message or as the store the input begins
   // with: the input is left out.
   if (open("B22") && (savesLongSecret(sent.value) || (input.stored !== null && utf8Length(input.stored) > LONG_SECRET))) return;
+  // Known: B33. While it is open, a message that has the background save a
+  // secret that cannot be made a string is left out: the handler throws on it
+  // and warns, as the finding says.
+  if (open("B33") && savesUnconvertible(sent.value)) return;
   await aside(() => totpStore(input.stored));
   const w = watch(bg);
   const log = warnings(bg);
