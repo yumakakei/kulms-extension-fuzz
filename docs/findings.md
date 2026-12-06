@@ -27,13 +27,13 @@ specification: the GNU General Public License, version 3 or any later version
 |---|---|---|---|---|---|
 | [S1](#s1) | 中 | TOTP の平文シークレットが content script と LMS の DOM に渡る | 再現 | PR 中（前半：[#80](https://github.com/Radian0523/kulms-extension/pull/80)） | |
 | [S2](#s2) | 中 | サイト連絡先の正規表現が入力長の 3 乗で遅くなる（ReDoS） | 再現・計測 | PR 中（[#81](https://github.com/Radian0523/kulms-extension/pull/81)） | |
-| [S3](#s3) | 低 | TOTP 登録補助がシークレットをページの sessionStorage に置く | 読解・再現 | 対応中（[fix/totp-pending-in-background](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-pending-in-background)） | |
+| [S3](#s3) | 低 | TOTP 登録補助がシークレットをページの sessionStorage に置く | 読解・再現 | 対応中（[fix/totp-pending-in-background](https://github.com/yumakakei/kulms-extension/tree/fix/totp-pending-in-background)） | |
 | [S4](#s4) | 低 | シラバスの実体参照を二重にデコードし，数値参照は捨てる | 再現 | PR 中（[#83](https://github.com/Radian0523/kulms-extension/pull/83)） | |
 | [S5](#s5) | 低 | 使っていないホスト権限 `radian0523.github.io` | 読解 | 修正済（[#85](https://github.com/Radian0523/kulms-extension/pull/85)，[`cea1506`](https://github.com/Radian0523/kulms-extension/commit/cea15066ff947348e20a98544f284370aef4f7ec)） | |
-| [S6](#s6) | 低 | 不正な TOTP シークレットを保存できる | 再現・ファズ | 対応中（[fix/validate-totp-secret](https://github.com/yumasansansan/kulms-extension/tree/fix/validate-totp-secret)） | |
+| [S6](#s6) | 低 | 不正な TOTP シークレットを保存できる | 再現・ファズ | 対応中（[fix/validate-totp-secret](https://github.com/yumakakei/kulms-extension/tree/fix/validate-totp-secret)） | |
 | [S7](#s7) | 低 | 形の崩れたメッセージで onMessage リスナーが例外を投げる | 再現 | 修正済（[#84](https://github.com/Radian0523/kulms-extension/pull/84)，[`3e98079`](https://github.com/Radian0523/kulms-extension/commit/3e9807953b3d6fdc7b345414b0291e8a36dad097)） | |
 | [S8](#s8) | 低 | シラバス解析の正規表現が入力長の 2 乗で遅くなる | 再現・計測 | PR 中（[#83](https://github.com/Radian0523/kulms-extension/pull/83)） | |
-| [S9](#s9) | 低 | 科目名，TOTP のシークレット，フォルダを読む正規表現が入力長の 2 乗で遅くなる | 解析・再現・計測 | 対応中（[fix/backtracking-regexes](https://github.com/yumasansansan/kulms-extension/tree/fix/backtracking-regexes)．ログインページの分は S1 の前半の [#80](https://github.com/Radian0523/kulms-extension/pull/80)） | |
+| [S9](#s9) | 低 | 科目名，TOTP のシークレット，フォルダを読む正規表現が入力長の 2 乗で遅くなる | 解析・再現・計測 | 対応中（[fix/backtracking-regexes](https://github.com/yumakakei/kulms-extension/tree/fix/backtracking-regexes)．ログインページの分は S1 の前半の [#80](https://github.com/Radian0523/kulms-extension/pull/80)） | |
 | [S10](#s10) | 低 | ページに `<script>` と `<style>` を入れる | 読解・再現 | 未着手 | |
 | [S11](#s11) | 低 | Trusted Types を求めるページで，innerHTML などに文字列を渡す | 読解・再現 | 未着手 | |
 | [S12](#s12) | 低 | 取得したデータを，リダイレクトの行き先を確かめずに使用する | 読解・ファズ | PR 中（[#82](https://github.com/Radian0523/kulms-extension/pull/82)） | |
@@ -41,53 +41,53 @@ specification: the GNU General Public License, version 3 or any later version
 | [S14](#s14) | 中 | 授業資料のツリーのキャッシュを，ページから書き換えられる localStorage に HTML のまま置き，検証せずに表へ入れる | 読解・ファズ | 未着手 | |
 | [B1](#b1) | **高** | 複数タブを開いていると，メモ・完了チェック・非表示が消える | 再現 | 修正済（[#75](https://github.com/Radian0523/kulms-extension/pull/75)，v1.21.1） | |
 | [B2](#b2) | 中 | 非表示にした課題が 30 日後に一覧へ戻る | 再現 | 修正済（[#76](https://github.com/Radian0523/kulms-extension/pull/76)，v1.21.1） | [#74](https://github.com/Radian0523/kulms-extension/issues/74) |
-| [B3](#b3) | 中 | サイドバーの色分けで，期限切れが最も弱く扱われる | 再現 | 対応中（[fix/sidebar-overdue-color](https://github.com/yumasansansan/kulms-extension/tree/fix/sidebar-overdue-color)） | |
-| [B4](#b4) | 中 | ツール表示管理が 200ms ごとの再処理を止めない | 再現・ファズ | 対応中（[fix/tool-visibility-loop](https://github.com/yumasansansan/kulms-extension/tree/fix/tool-visibility-loop)） | |
+| [B3](#b3) | 中 | サイドバーの色分けで，期限切れが最も弱く扱われる | 再現 | 対応中（[fix/sidebar-overdue-color](https://github.com/yumakakei/kulms-extension/tree/fix/sidebar-overdue-color)） | |
+| [B4](#b4) | 中 | ツール表示管理が 200ms ごとの再処理を止めない | 再現・ファズ | 対応中（[fix/tool-visibility-loop](https://github.com/yumakakei/kulms-extension/tree/fix/tool-visibility-loop)） | |
 | [B5](#b5) | 中 | Safari 版に `vendor/` が同梱されない | 再現（ビルド） | 修正済（上流の [`97a8746`](https://github.com/Radian0523/kulms-extension/commit/97a87462f3ab2950867ef53c2171713a77a7b3a8)，v1.21.1） | |
 | [B6](#b6) | 中 | 配布用 zip に `node_modules/` などが入る | 再現（ビルド） | 修正済（上流の [`97a8746`](https://github.com/Radian0523/kulms-extension/commit/97a87462f3ab2950867ef53c2171713a77a7b3a8)，v1.21.1） | |
-| [B7](#b7) | 低 | キャッシュから描画すると，クイズのリンクが課題ツールを指す | 再現 | 対応中（[fix/cached-tool-links](https://github.com/yumasansansan/kulms-extension/tree/fix/cached-tool-links)） | |
-| [B8](#b8) | 低 | バナーが重複し，設定タブにも紛れ込む | 再現 | 対応中（[fix/assignment-banners](https://github.com/yumasansansan/kulms-extension/tree/fix/assignment-banners)） | |
-| [B9](#b9) | 低 | 読み込み中の更新要求が，成功扱いのまま捨てられる | 読解・再現 | 対応中（[fix/refresh-while-loading](https://github.com/yumasansansan/kulms-extension/tree/fix/refresh-while-loading)） | |
-| [B10](#b10) | 低 | i18n の置換で，値の中の `$&` や置き場所の名前が展開され，結果が値の長さの 3 乗まで伸びる（潜在） | 再現・ファズ | 対応中（[fix/i18n-lookup](https://github.com/yumasansansan/kulms-extension/tree/fix/i18n-lookup)） | |
-| [B11](#b11) | 低 | 教科書一覧が科目名をキーとしており，同名の科目が衝突する | 読解・再現 | 対応中（[fix/textbooks-by-site](https://github.com/yumasansansan/kulms-extension/tree/fix/textbooks-by-site)） | |
-| [B12](#b12) | 低 | ページから書き換えられる Web Storage の値で例外になる | 読解・再現 | 対応中（[fix/web-storage-values](https://github.com/yumasansansan/kulms-extension/tree/fix/web-storage-values)） | |
-| [B13](#b13) | 低 | シラバス検索の最後のフォールバックが無関係な科目を選びうる | 読解・再現 | 対応中（[fix/syllabus-last-resort](https://github.com/yumasansansan/kulms-extension/tree/fix/syllabus-last-resort)） | |
-| [B14](#b14) | 低 | Shift_JIS にない文字を検索語から黙って落とす | 再現 | 対応中（[fix/shift-jis-encode](https://github.com/yumasansansan/kulms-extension/tree/fix/shift-jis-encode)） | |
-| [B15](#b15) | 低 | `t()` がキーをプロトタイプ越しに引き，`t("hasOwnProperty")` が undefined になる（潜在） | ファズ | 対応中（[fix/i18n-lookup](https://github.com/yumasansansan/kulms-extension/tree/fix/i18n-lookup)） | |
-| [B16](#b16) | 低 | TA 採点支援が壊れた `%` の並びで URIError を投げ，装飾が止まる | ファズ | 対応中（[fix/grading-ta-input](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-ta-input)） | |
-| [B17](#b17) | 中 | 保存されたメモが配列でないか，null を 1 つでも含むか，欄に文字列にできない値を持つと，課題パネルの描画が止まる | ファズ | 対応中（[fix/invalid-memo](https://github.com/yumasansansan/kulms-extension/tree/fix/invalid-memo)） | |
-| [B18](#b18) | 低 | TA 採点支援が，ページから届く提出の status の型を確かめず TypeError で止まる | ファズ | 対応中（[fix/grading-ta-input](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-ta-input)） | |
-| [B19](#b19) | 低 | Sakai の応答に形の崩れた項目が 1 つあると，ほかの科目や課題も一覧から消える | ファズ | 対応中（[fix/sakai-answer-shape](https://github.com/yumasansansan/kulms-extension/tree/fix/sakai-answer-shape)） | |
-| [B20](#b20) | 低 | サイト連絡先の取得で，pages.json の形の崩れたページが，後のページを隠す | ファズ | 対応中（[fix/site-contact-pages](https://github.com/yumasansansan/kulms-extension/tree/fix/site-contact-pages)） | |
-| [B21](#b21) | 低 | `t()` に値を 1 つだけ空文字列で渡すと，`$HOURS$` などが残る（潜在） | ファズ | 対応中（[fix/i18n-lookup](https://github.com/yumasansansan/kulms-extension/tree/fix/i18n-lookup)） | |
-| [B23](#b23) | 低 | ページの Web Storage が埋まっていると，ツールの表示の切り替え，サイドバーの幅の保存，提出の検知，TOTP の登録補助，課題パネルの読み込みが例外で止まる | ファズ・再現 | 対応中（[fix/storage-full](https://github.com/yumasansansan/kulms-extension/tree/fix/storage-full)） | |
-| [B22](#b22) | 低 | 長い TOTP シークレットを background が保存できない（潜在） | ファズ | 対応中（[fix/long-totp-secret](https://github.com/yumasansansan/kulms-extension/tree/fix/long-totp-secret)） | |
-| [B24](#b24) | 低 | TA 採点支援のページ側の橋渡しが，ページのオブジェクトが投げる例外で止まり，文字列でない ID や名前をそのまま渡す | ファズ | 対応中（[fix/grading-bridge-values](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-bridge-values)） | |
-| [B25](#b25) | 低 | 保存された課題のキャッシュが拡張の書く形でないと，課題パネルと popup の描画が止まる | ファズ | 対応中（[fix/cache-shape](https://github.com/yumasansansan/kulms-extension/tree/fix/cache-shape)） | |
-| [B26](#b26) | 低 | TA 採点支援が，提出日時の列にセルの無い行で，提出一覧の読み取りを止める | 再現・ファズ | 対応中（[fix/grading-list-short-rows](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-list-short-rows)） | |
-| [B27](#b27) | 低 | 上部のピン留めバーが，サイト ID に壊れた `%` の並びがある科目のクリックで URIError を投げ，ツールの一覧を開けない | ファズ | 対応中（[fix/top-favbar-site-id](https://github.com/yumasansansan/kulms-extension/tree/fix/top-favbar-site-id)） | |
-| [B28](#b28) | 中 | ページの先読みが，ツールのリンク（tool-reset）にマウスを乗せただけで，そのツールの状態を初期化させる | 再現・読解 | 対応中（[fix/prerender-side-effects](https://github.com/yumasansansan/kulms-extension/tree/fix/prerender-side-effects)） | |
-| [B29](#b29) | 低 | ページの先読みが，マウスを乗せただけの科目の訪問を Sakai に記録させる | 再現・読解 | 対応中（[fix/prerender-side-effects](https://github.com/yumasansansan/kulms-extension/tree/fix/prerender-side-effects)） | |
-| [B30](#b30) | 低 | 授業資料のツリーのキャッシュを 20 件に抑える処理が，項目の形を確かめず，TypeError を捕まえて黙って続ける | ファズ・読解 | 対応中（[fix/tree-cache-prune](https://github.com/yumasansansan/kulms-extension/tree/fix/tree-cache-prune)） | |
-| [B31](#b31) | 低 | TOTP の登録補助が，QR を読めないときに `javascript:` のリンクを押し，拡張の CSP に拒まれてエラーになる | ブラウザ・再現 | 対応中（[fix/totp-register-fallback](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-register-fallback)） | |
-| [B32](#b32) | 低 | TA 採点支援が，ページの sessionStorage に置いた状態の時刻を確かめず，数にできない値で状態の表示を止める | 読解・再現 | 対応中（[fix/grading-cache-time](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-cache-time)） | |
-| [B33](#b33) | 低 | background の TOTP のシークレットの保存が，文字列でない値を文字列にして保存し，文字列にできない値では例外を受けて警告する | ファズ・再現 | 対応中（[fix/totp-save-string](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-save-string)） | |
+| [B7](#b7) | 低 | キャッシュから描画すると，クイズのリンクが課題ツールを指す | 再現 | 対応中（[fix/cached-tool-links](https://github.com/yumakakei/kulms-extension/tree/fix/cached-tool-links)） | |
+| [B8](#b8) | 低 | バナーが重複し，設定タブにも紛れ込む | 再現 | 対応中（[fix/assignment-banners](https://github.com/yumakakei/kulms-extension/tree/fix/assignment-banners)） | |
+| [B9](#b9) | 低 | 読み込み中の更新要求が，成功扱いのまま捨てられる | 読解・再現 | 対応中（[fix/refresh-while-loading](https://github.com/yumakakei/kulms-extension/tree/fix/refresh-while-loading)） | |
+| [B10](#b10) | 低 | i18n の置換で，値の中の `$&` や置き場所の名前が展開され，結果が値の長さの 3 乗まで伸びる（潜在） | 再現・ファズ | 対応中（[fix/i18n-lookup](https://github.com/yumakakei/kulms-extension/tree/fix/i18n-lookup)） | |
+| [B11](#b11) | 低 | 教科書一覧が科目名をキーとしており，同名の科目が衝突する | 読解・再現 | 対応中（[fix/textbooks-by-site](https://github.com/yumakakei/kulms-extension/tree/fix/textbooks-by-site)） | |
+| [B12](#b12) | 低 | ページから書き換えられる Web Storage の値で例外になる | 読解・再現 | 対応中（[fix/web-storage-values](https://github.com/yumakakei/kulms-extension/tree/fix/web-storage-values)） | |
+| [B13](#b13) | 低 | シラバス検索の最後のフォールバックが無関係な科目を選びうる | 読解・再現 | 対応中（[fix/syllabus-last-resort](https://github.com/yumakakei/kulms-extension/tree/fix/syllabus-last-resort)） | |
+| [B14](#b14) | 低 | Shift_JIS にない文字を検索語から黙って落とす | 再現 | 対応中（[fix/shift-jis-encode](https://github.com/yumakakei/kulms-extension/tree/fix/shift-jis-encode)） | |
+| [B15](#b15) | 低 | `t()` がキーをプロトタイプ越しに引き，`t("hasOwnProperty")` が undefined になる（潜在） | ファズ | 対応中（[fix/i18n-lookup](https://github.com/yumakakei/kulms-extension/tree/fix/i18n-lookup)） | |
+| [B16](#b16) | 低 | TA 採点支援が壊れた `%` の並びで URIError を投げ，装飾が止まる | ファズ | 対応中（[fix/grading-ta-input](https://github.com/yumakakei/kulms-extension/tree/fix/grading-ta-input)） | |
+| [B17](#b17) | 中 | 保存されたメモが配列でないか，null を 1 つでも含むか，欄に文字列にできない値を持つと，課題パネルの描画が止まる | ファズ | 対応中（[fix/invalid-memo](https://github.com/yumakakei/kulms-extension/tree/fix/invalid-memo)） | |
+| [B18](#b18) | 低 | TA 採点支援が，ページから届く提出の status の型を確かめず TypeError で止まる | ファズ | 対応中（[fix/grading-ta-input](https://github.com/yumakakei/kulms-extension/tree/fix/grading-ta-input)） | |
+| [B19](#b19) | 低 | Sakai の応答に形の崩れた項目が 1 つあると，ほかの科目や課題も一覧から消える | ファズ | 対応中（[fix/sakai-answer-shape](https://github.com/yumakakei/kulms-extension/tree/fix/sakai-answer-shape)） | |
+| [B20](#b20) | 低 | サイト連絡先の取得で，pages.json の形の崩れたページが，後のページを隠す | ファズ | 対応中（[fix/site-contact-pages](https://github.com/yumakakei/kulms-extension/tree/fix/site-contact-pages)） | |
+| [B21](#b21) | 低 | `t()` に値を 1 つだけ空文字列で渡すと，`$HOURS$` などが残る（潜在） | ファズ | 対応中（[fix/i18n-lookup](https://github.com/yumakakei/kulms-extension/tree/fix/i18n-lookup)） | |
+| [B23](#b23) | 低 | ページの Web Storage が埋まっていると，ツールの表示の切り替え，サイドバーの幅の保存，提出の検知，TOTP の登録補助，課題パネルの読み込みが例外で止まる | ファズ・再現 | 対応中（[fix/storage-full](https://github.com/yumakakei/kulms-extension/tree/fix/storage-full)） | |
+| [B22](#b22) | 低 | 長い TOTP シークレットを background が保存できない（潜在） | ファズ | 対応中（[fix/long-totp-secret](https://github.com/yumakakei/kulms-extension/tree/fix/long-totp-secret)） | |
+| [B24](#b24) | 低 | TA 採点支援のページ側の橋渡しが，ページのオブジェクトが投げる例外で止まり，文字列でない ID や名前をそのまま渡す | ファズ | 対応中（[fix/grading-bridge-values](https://github.com/yumakakei/kulms-extension/tree/fix/grading-bridge-values)） | |
+| [B25](#b25) | 低 | 保存された課題のキャッシュが拡張の書く形でないと，課題パネルと popup の描画が止まる | ファズ | 対応中（[fix/cache-shape](https://github.com/yumakakei/kulms-extension/tree/fix/cache-shape)） | |
+| [B26](#b26) | 低 | TA 採点支援が，提出日時の列にセルの無い行で，提出一覧の読み取りを止める | 再現・ファズ | 対応中（[fix/grading-list-short-rows](https://github.com/yumakakei/kulms-extension/tree/fix/grading-list-short-rows)） | |
+| [B27](#b27) | 低 | 上部のピン留めバーが，サイト ID に壊れた `%` の並びがある科目のクリックで URIError を投げ，ツールの一覧を開けない | ファズ | 対応中（[fix/top-favbar-site-id](https://github.com/yumakakei/kulms-extension/tree/fix/top-favbar-site-id)） | |
+| [B28](#b28) | 中 | ページの先読みが，ツールのリンク（tool-reset）にマウスを乗せただけで，そのツールの状態を初期化させる | 再現・読解 | 対応中（[fix/prerender-side-effects](https://github.com/yumakakei/kulms-extension/tree/fix/prerender-side-effects)） | |
+| [B29](#b29) | 低 | ページの先読みが，マウスを乗せただけの科目の訪問を Sakai に記録させる | 再現・読解 | 対応中（[fix/prerender-side-effects](https://github.com/yumakakei/kulms-extension/tree/fix/prerender-side-effects)） | |
+| [B30](#b30) | 低 | 授業資料のツリーのキャッシュを 20 件に抑える処理が，項目の形を確かめず，TypeError を捕まえて黙って続ける | ファズ・読解 | 対応中（[fix/tree-cache-prune](https://github.com/yumakakei/kulms-extension/tree/fix/tree-cache-prune)） | |
+| [B31](#b31) | 低 | TOTP の登録補助が，QR を読めないときに `javascript:` のリンクを押し，拡張の CSP に拒まれてエラーになる | ブラウザ・再現 | 対応中（[fix/totp-register-fallback](https://github.com/yumakakei/kulms-extension/tree/fix/totp-register-fallback)） | |
+| [B32](#b32) | 低 | TA 採点支援が，ページの sessionStorage に置いた状態の時刻を確かめず，数にできない値で状態の表示を止める | 読解・再現 | 対応中（[fix/grading-cache-time](https://github.com/yumakakei/kulms-extension/tree/fix/grading-cache-time)） | |
+| [B33](#b33) | 低 | background の TOTP のシークレットの保存が，文字列でない値を文字列にして保存し，文字列にできない値では例外を受けて警告する | ファズ・再現 | 対応中（[fix/totp-save-string](https://github.com/yumakakei/kulms-extension/tree/fix/totp-save-string)） | |
 | [P1](#p1) | **高** | 課題取得の N+1 と，タブごとの短い間隔での再取得（LMS への負荷） | 読解 | 未着手 | [#32](https://github.com/Radian0523/kulms-extension/issues/32), [#27](https://github.com/Radian0523/kulms-extension/issues/27) |
-| [P2](#p2) | 中 | フォルダ自動展開が，ページ全体の POST を最大 30 回直列に行い，開かないフォルダを何度も要求し直す | 読解・ファズ | 対応中（一部：[fix/expand-folders-once](https://github.com/yumasansansan/kulms-extension/tree/fix/expand-folders-once)） | [#62](https://github.com/Radian0523/kulms-extension/issues/62) |
+| [P2](#p2) | 中 | フォルダ自動展開が，ページ全体の POST を最大 30 回直列に行い，開かないフォルダを何度も要求し直す | 読解・ファズ | 対応中（一部：[fix/expand-folders-once](https://github.com/yumakakei/kulms-extension/tree/fix/expand-folders-once)） | [#62](https://github.com/Radian0523/kulms-extension/issues/62) |
 | [P3](#p3) | 中 | `document.body` 全体を監視する MutationObserver が多く，重い | 読解 | 未着手 | |
-| [P4](#p4) | 低 | jsQR（256KB）と qrcode-gen（56KB）を広すぎる範囲に注入する | 読解 | 対応中（jsQR：[fix/jsqr-where-read](https://github.com/yumasansansan/kulms-extension/tree/fix/jsqr-where-read)） | |
-| [P5](#p5) | 低 | 教科書の取得が科目ごとの直列処理 | 読解・再現 | 対応中（[fix/textbooks-parallel](https://github.com/yumasansansan/kulms-extension/tree/fix/textbooks-parallel)） | |
-| [P6](#p6) | 低 | Service Worker の起動ごとに Shift_JIS 変換表を作り直す | 計測 | 対応中（一部：[fix/sjis-table-fast](https://github.com/yumasansansan/kulms-extension/tree/fix/sjis-table-fast)） | |
-| [P7](#p7) | 低 | TA 採点支援のページ側の橋渡しが，配列もどきの `length` が示す回数だけ反復する | ファズ・ブラウザ | 対応中（[fix/grading-bridge-values](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-bridge-values)） | |
-| [P8](#p8) | 低 | 表示中の TOTP コードを毎秒作り直すたびに，シークレットをデコードし，HMAC の鍵を作り直す | 再現・ファズ | 対応中（[fix/totp-key-once](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-key-once)） | |
-| [P9](#p9) | 低 | QR コードを表示するたびに，シークレットを読み直し，QR コードを最初から作る | ファズ | 対応中（[fix/qr-code-once](https://github.com/yumasansansan/kulms-extension/tree/fix/qr-code-once)） | |
+| [P4](#p4) | 低 | jsQR（256KB）と qrcode-gen（56KB）を広すぎる範囲に注入する | 読解 | 対応中（jsQR：[fix/jsqr-where-read](https://github.com/yumakakei/kulms-extension/tree/fix/jsqr-where-read)） | |
+| [P5](#p5) | 低 | 教科書の取得が科目ごとの直列処理 | 読解・再現 | 対応中（[fix/textbooks-parallel](https://github.com/yumakakei/kulms-extension/tree/fix/textbooks-parallel)） | |
+| [P6](#p6) | 低 | Service Worker の起動ごとに Shift_JIS 変換表を作り直す | 計測 | 対応中（一部：[fix/sjis-table-fast](https://github.com/yumakakei/kulms-extension/tree/fix/sjis-table-fast)） | |
+| [P7](#p7) | 低 | TA 採点支援のページ側の橋渡しが，配列もどきの `length` が示す回数だけ反復する | ファズ・ブラウザ | 対応中（[fix/grading-bridge-values](https://github.com/yumakakei/kulms-extension/tree/fix/grading-bridge-values)） | |
+| [P8](#p8) | 低 | 表示中の TOTP コードを毎秒作り直すたびに，シークレットをデコードし，HMAC の鍵を作り直す | 再現・ファズ | 対応中（[fix/totp-key-once](https://github.com/yumakakei/kulms-extension/tree/fix/totp-key-once)） | |
+| [P9](#p9) | 低 | QR コードを表示するたびに，シークレットを読み直し，QR コードを最初から作る | ファズ | 対応中（[fix/qr-code-once](https://github.com/yumakakei/kulms-extension/tree/fix/qr-code-once)） | |
 | [M1](#保守性) | — | TOTP の実装が 4 か所に重複している | 読解 | 未着手 | |
 | [M2](#保守性) | — | popup.js と assignments.js，textbooks.js と assignments.js の重複 | 読解 | 未着手 | |
 | [M3](#保守性) | — | テストが無く，CI は PR 時の ESLint のみ．IIFE 構造でテストしにくい | 読解 | 未着手 | |
 | [M4](#保守性) | — | Safari の Resources がコミットされた複製で，本体から遅れる | 読解 | 未着手 | |
-| [M5](#保守性) | — | 動かないコード（textbooks.js の設定確認，popup.js の SVG 走査，assignments.js の状態のバッジ） | 読解 | 対応中（[fix/dead-code](https://github.com/yumasansansan/kulms-extension/tree/fix/dead-code)） | |
+| [M5](#保守性) | — | 動かないコード（textbooks.js の設定確認，popup.js の SVG 走査，assignments.js の状態のバッジ） | 読解 | 対応中（[fix/dead-code](https://github.com/yumakakei/kulms-extension/tree/fix/dead-code)） | |
 | [M6](#保守性) | — | 上流の CI の Auto Assign が，フォークからの PR で必ず失敗する | CI | 修正済（[#79](https://github.com/Radian0523/kulms-extension/pull/79)，[`67de527`](https://github.com/Radian0523/kulms-extension/commit/67de52714b631ce9ceebe3a39dffa83568ec454c)） | |
-| [D1](#d1) | 低 | プライバシーポリシーの TOTP の記述が実装と合わない | 読解 | 対応中（[fix/privacy-storage](https://github.com/yumasansansan/kulms-extension/tree/fix/privacy-storage)） | |
+| [D1](#d1) | 低 | プライバシーポリシーの TOTP の記述が実装と合わない | 読解 | 対応中（[fix/privacy-storage](https://github.com/yumakakei/kulms-extension/tree/fix/privacy-storage)） | |
 | [D2](#d2) | 低 | ランディングページが画面の大きさに合わせて伸び縮みせず，狭い画面で内容がはみ出す | ブラウザ | 修正済（[#77](https://github.com/Radian0523/kulms-extension/pull/77)，[`507fc96`](https://github.com/Radian0523/kulms-extension/commit/507fc96a81f57b5e23c8507303a2c4cfa26703a3)） | |
 | [D3](#d3) | 低 | 高さの低い画面で，スクロールで現れる節が透明のまま残る | ブラウザ | 修正済（[#77](https://github.com/Radian0523/kulms-extension/pull/77)，[`507fc96`](https://github.com/Radian0523/kulms-extension/commit/507fc96a81f57b5e23c8507303a2c4cfa26703a3)） | |
 | [D4](#d4) | 低 | 文字と背景のコントラスト比が WCAG 2.2 の AA に届かない（応援のボタンは 1.07:1） | ブラウザ | 修正済（[#77](https://github.com/Radian0523/kulms-extension/pull/77)，[`507fc96`](https://github.com/Radian0523/kulms-extension/commit/507fc96a81f57b5e23c8507303a2c4cfa26703a3)） | |
@@ -119,7 +119,7 @@ specification: the GNU General Public License, version 3 or any later version
   1. OTP は background で計算し，content script には 6 桁のみを返す（例: `kulms-totp-code`）．
   2. `load`・`save`・`delete` は拡張ページ（`sender.tab` が無く，`sender.url` が `chrome.runtime.getURL("")` で始まる）からのみ受け付ける．登録は auth.iimc の送信元に限った専用メッセージにする．
   3. QR とシークレットの表示は popup かオプションページのみで行い，LMS の設定パネルからはそこへ誘導する（挙動の変更になるので，先に上流で Issue を立てる）．
-- 対応: 前半として，自動入力が background で計算したコードのみを受け取るようにし（`kulms-totp-code`），認証ページの content script には `kulms-totp-load` でシークレットを返さないようにした（[fix/totp-code-from-background](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-code-from-background)）．時刻は background が決めるので，content script は先の時刻のコードを求められない．LMS の設定パネルでのコードと QR の表示（直し方の 3）は，表示の場所が変わるので，上流で Issue を立ててから行う．2026-10-25 に，前半を上流へ PR として送った（[#80](https://github.com/Radian0523/kulms-extension/pull/80)）．
+- 対応: 前半として，自動入力が background で計算したコードのみを受け取るようにし（`kulms-totp-code`），認証ページの content script には `kulms-totp-load` でシークレットを返さないようにした（[fix/totp-code-from-background](https://github.com/yumakakei/kulms-extension/tree/fix/totp-code-from-background)）．時刻は background が決めるので，content script は先の時刻のコードを求められない．LMS の設定パネルでのコードと QR の表示（直し方の 3）は，表示の場所が変わるので，上流で Issue を立ててから行う．2026-10-25 に，前半を上流へ PR として送った（[#80](https://github.com/Radian0523/kulms-extension/pull/80)）．
 - 前半のブランチが background に置いた base32 のデコードは，末尾の = を `/=+$/` で取っていた（S9 の正規表現の写し）．すべての修正ブランチを当てたときに見つけ，同じブランチで S9 と同じ書き方に直した．`src/auth-totp.js` のデコードはこのブランチが取り除くので，S9 のブランチはそこに触れない（2 つのブランチが衝突しないように）．
 - テスト: `tests/totp.test.mjs` の「S1」の 3 件．前半で，ログインページと認証ページの 2 件が通る．設定パネルの 1 件は，後半まで失敗する．
 
@@ -130,7 +130,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 根拠: `<td>` の後に `,` も `<` も無い空白が続くと，`\s*([^,<\n]+?)\s*` の 3 つの量指定子が互いに文字を取り合う．空白 1,000 字で 0.3 秒，2,000 字で 2.4 秒，4,000 字で **20 秒**かかり，入力長の 3 乗で伸びる．
 - 影響: その間 Service Worker のイベントループが止まり，TOTP 自動入力を含む拡張の全メッセージが応答しない．引き金はサイト連絡先の欄に異常な内容が入ることであるため，発生する可能性は低い．
 - 直し方: 見出しを `indexOf` で探し，次の `<td…>` から `</td>` までを切り出してから，`,` と `<` で区切る．あるいは量指定子の上限を決める．
-- 対応: 見出し，`<td`，`>` の位置を順に探して，セルを切り出す（[fix/site-contact-regex](https://github.com/yumasansansan/kulms-extension/tree/fix/site-contact-regex)）．ランダムな 20 万件のページで古い正規表現と答えを突き合わせると，最初の `<td>` が空のときを除いて一致した．そのとき古い正規表現は，次の `<td>`（多くは別の行）の内容を教員名として返していた．2026-10-25 に上流へ PR を送った（[#81](https://github.com/Radian0523/kulms-extension/pull/81)）．
+- 対応: 見出し，`<td`，`>` の位置を順に探して，セルを切り出す（[fix/site-contact-regex](https://github.com/yumakakei/kulms-extension/tree/fix/site-contact-regex)）．ランダムな 20 万件のページで古い正規表現と答えを突き合わせると，最初の `<td>` が空のときを除いて一致した．そのとき古い正規表現は，次の `<td>`（多くは別の行）の内容を教員名として返していた．2026-10-25 に上流へ PR を送った（[#81](https://github.com/Radian0523/kulms-extension/pull/81)）．
 - テスト: [tests/background.test.mjs](../tests/background.test.mjs) の「S2」（空白の連なりの長さ n，2n，4n で数えた仕事量の伸びの次数．main では 3），[tests/regexp.test.mjs](../tests/regexp.test.mjs)（正規表現のオートマトン）．
 
 ### S3
@@ -143,7 +143,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 前提: auth.iimc でスクリプトを動かせる攻撃者がいること．
 - 直し方: 保留中のシークレットは background の `chrome.storage.session` [[ChromeStorage]](#参考文献) にタブ ID ごとに置く．完了の判定には URL やフォームの状態も使う．
 - 見立て: 登録の途中では，シークレットは QR とテキストとしてページに表示されている．そのため，ページのスクリプトは sessionStorage が無くても読める．偽の QR を表示すれば，好きなシークレットを保存させることもできる．保留中のシークレットを background に移して得られる利点は，登録を中止したときにタブに残らない程度であるため，優先度は低い．
-- 対応: 保留中のシークレットは，background がタブごとに `chrome.storage.session` に置くようにした（content script からは読めず，ブラウザを閉じると消える）．登録補助は，読んだシークレットを background に預け，完了のページでは完了を知らせるだけにする．background は，完了を知らせたタブで，読んでから 30 分のうちに預かったシークレットだけを保存し，メッセージの送り手は認証サーバーのページの content script に限る（[fix/totp-pending-in-background](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-pending-in-background)）．PR で相談する点：完了の判定に URL やフォームの状態は使っていない．フォームの送信後の転送で `app=qrsecret` が落ちることがあり（コードのコメントによる），完了のページの URL が定まらないためである．
+- 対応: 保留中のシークレットは，background がタブごとに `chrome.storage.session` に置くようにした（content script からは読めず，ブラウザを閉じると消える）．登録補助は，読んだシークレットを background に預け，完了のページでは完了を知らせるだけにする．background は，完了を知らせたタブで，読んでから 30 分のうちに預かったシークレットだけを保存し，メッセージの送り手は認証サーバーのページの content script に限る（[fix/totp-pending-in-background](https://github.com/yumakakei/kulms-extension/tree/fix/totp-pending-in-background)）．PR で相談する点：完了の判定に URL やフォームの状態は使っていない．フォームの送信後の転送で `app=qrsecret` が落ちることがあり（コードのコメントによる），完了のページの URL が定まらないためである．
 - テスト: `tests/totp.test.mjs` の「S3」（登録の画面の後，同じタブの完了のページが自分の sessionStorage に別のシークレットを置いていても，読んだシークレットを保存し，ページの sessionStorage には何も置かないこと．todo）．
 
 ### S4
@@ -156,7 +156,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 影響: 描画は textContent で行うため，現状では XSS にはならない．ただしデータが壊れ，将来 innerHTML で描画すれば XSS になる．
 - 直し方: 実体参照を表で引く 1 回きりのデコーダにする．数値参照もデコードする．
 - そのほか: 16 進の数値文字参照（`&#x…;`）と `&quot;` は，デコードされずに残る．
-- 対応: すべての参照を 1 回の置き換えでデコードし，数値文字参照は 10 進も 16 進も文字に戻す．0，サロゲート，範囲外の数値は，これまでどおり捨てる（[fix/syllabus-parse](https://github.com/yumasansansan/kulms-extension/tree/fix/syllabus-parse)，S8 と同じブランチ）．2026-10-25 に，S8 とあわせて上流へ PR を送った（[#83](https://github.com/Radian0523/kulms-extension/pull/83)）．
+- 対応: すべての参照を 1 回の置き換えでデコードし，数値文字参照は 10 進も 16 進も文字に戻す．0，サロゲート，範囲外の数値は，これまでどおり捨てる（[fix/syllabus-parse](https://github.com/yumakakei/kulms-extension/tree/fix/syllabus-parse)，S8 と同じブランチ）．2026-10-25 に，S8 とあわせて上流へ PR を送った（[#83](https://github.com/Radian0523/kulms-extension/pull/83)）．
 - テスト: `tests/background.test.mjs` の「S4」の 2 件（二重のデコードと，数値文字参照）．
 
 ### S5
@@ -165,7 +165,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 場所: [manifest.json:22](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/manifest.json#L22)
 - 何が起きるか: v1.20.0 で Tips を消してから，`https://radian0523.github.io/*` へ通信するコードは無い（`<a href>` のリンクだけが残っている）．
 - 直し方: 権限を外す．権限を減らす更新では，利用者に再承認を求める警告は出ない．
-- 対応: [fix/drop-unused-host-permission](https://github.com/yumasansansan/kulms-extension/tree/fix/drop-unused-host-permission)．2026-10-25 に上流へ PR を送った（[#85](https://github.com/Radian0523/kulms-extension/pull/85)）．2026-10-27 に上流に取り込まれた（[`cea1506`](https://github.com/Radian0523/kulms-extension/commit/cea15066ff947348e20a98544f284370aef4f7ec)）．
+- 対応: [fix/drop-unused-host-permission](https://github.com/yumakakei/kulms-extension/tree/fix/drop-unused-host-permission)．2026-10-25 に上流へ PR を送った（[#85](https://github.com/Radian0523/kulms-extension/pull/85)）．2026-10-27 に上流に取り込まれた（[`cea1506`](https://github.com/Radian0523/kulms-extension/commit/cea15066ff947348e20a98544f284370aef4f7ec)）．
 
 ### S6
 **不正な TOTP シークレットを保存できる**（低・再現・ファズ）
@@ -179,7 +179,7 @@ specification: the GNU General Public License, version 3 or any later version
   - TOTP の登録補助（auth-totp-register.js）は，ページの文から `[A-Za-z2-7=]+` に当たる文字列を確かめずにシークレットとして読み，sessionStorage に置いて，登録の完了後に保存させる．`A` のような短い文字列では，コードの計算で `DataError: Zero-length key is not supported` の未処理の拒否が起きる（2026-10-14．ファズ対象 `totp-register` で確かめた）．
   - background は，拡張の更新時（`runtime.onInstalled`）に，旧版が chrome.storage.local に平文で残したシークレット（`kulms-totp-secret`）を，形を確かめずに暗号化して保存する．`A` や `========` もそのまま保存され，文字列でない値は文字列にされる（`[object Object]`，`12345`）（2026-10-14．カバレッジで届いていなかった移行のテストを書く際に確かめた）．
 - 直し方: 実際にデコードして確かめる．末尾以外の `=` を拒み，最低長を決める（80 ビット = 16 文字）．拒んだときはエラーを表示する．
-- 対応: popup と LMS の設定パネルの両方で，空白とハイフンを除いて大文字にしたシークレットを `^[A-Z2-7]{16,}=*$` で確かめる（[fix/validate-totp-secret](https://github.com/yumasansansan/kulms-extension/tree/fix/validate-totp-secret)）．登録補助は，同じブランチの続く修正で，QR と本文からの読み取りと完了後の保存の前に同じ形を確かめるようにした．更新時の移行も，同じ続く修正で，同じ形に合うものだけを移し，合わないものは移さずに平文だけを消すようにした（いずれも 2026-10-14）．さらに続く修正で，保存済みのシークレットにも備えた．4 か所の Base32 のデコードは 1 バイトにもならない入力をデコードできないものとし，popup と LMS の設定パネルの「QR」は保存のときと同じ形でないシークレットを QR にしない（2026-10-14）．このうち src/auth-totp.js の変更は，コードの計算を background に移す fix/totp-code-from-background と衝突する．そのブランチの background での計算も 1 バイトにもならない鍵を null とするので，後に取り込む方でそのブランチの形を取ればよい．
+- 対応: popup と LMS の設定パネルの両方で，空白とハイフンを除いて大文字にしたシークレットを `^[A-Z2-7]{16,}=*$` で確かめる（[fix/validate-totp-secret](https://github.com/yumakakei/kulms-extension/tree/fix/validate-totp-secret)）．登録補助は，同じブランチの続く修正で，QR と本文からの読み取りと完了後の保存の前に同じ形を確かめるようにした．更新時の移行も，同じ続く修正で，同じ形に合うものだけを移し，合わないものは移さずに平文だけを消すようにした（いずれも 2026-10-14）．さらに続く修正で，保存済みのシークレットにも備えた．4 か所の Base32 のデコードは 1 バイトにもならない入力をデコードできないものとし，popup と LMS の設定パネルの「QR」は保存のときと同じ形でないシークレットを QR にしない（2026-10-14）．このうち src/auth-totp.js の変更は，コードの計算を background に移す fix/totp-code-from-background と衝突する．そのブランチの background での計算も 1 バイトにもならない鍵を null とするので，後に取り込む方でそのブランチの形を取ればよい．
 - テスト: `tests/totp.test.mjs` の「S6」の 3 件（popup，設定パネル，更新時の移行）と，`fuzz/known/totp-register/S6-short-secret` と `fuzz/known/popup/S6-qr-of-non-base32`（`tests/fuzz-inputs.test.mjs` が todo として流す）．空白，ハイフン，小文字，末尾の `=` を含む正しいシークレットが，今までどおり保存されることも確かめる．
 
 ### S7
@@ -193,7 +193,7 @@ specification: the GNU General Public License, version 3 or any later version
   - `{action: "fetchTextbooks", siteId: {toString: 0}}`（`String()` が変換できない．ファズ対象 `background-message` が見つけた）
 - 影響: 送信できるのは拡張の文脈に限られるため，堅牢化の範囲の問題である．
 - 直し方: メッセージの形を確かめる．オブジェクトであること，`type` と文字列の項目が文字列であること．`String()` で受けるだけでは足りない（`toString` が関数でないオブジェクトでは，`String()` も例外を投げる）．
-- 対応: メッセージが無いときと，`type` が文字列でないときは，関係のないメッセージとして扱う．`fetchTextbooks` の項目は，文字列でなければ空として扱う（[fix/message-shape](https://github.com/yumasansansan/kulms-extension/tree/fix/message-shape)）．2026-10-25 に上流へ PR を送った（[#84](https://github.com/Radian0523/kulms-extension/pull/84)）．2026-10-27 に上流に取り込まれた（[`3e98079`](https://github.com/Radian0523/kulms-extension/commit/3e9807953b3d6fdc7b345414b0291e8a36dad097)）．TOTP の処理の `secret` の型は，この修正に含まれていなかった（B33）．
+- 対応: メッセージが無いときと，`type` が文字列でないときは，関係のないメッセージとして扱う．`fetchTextbooks` の項目は，文字列でなければ空として扱う（[fix/message-shape](https://github.com/yumakakei/kulms-extension/tree/fix/message-shape)）．2026-10-25 に上流へ PR を送った（[#84](https://github.com/Radian0523/kulms-extension/pull/84)）．2026-10-27 に上流に取り込まれた（[`3e98079`](https://github.com/Radian0523/kulms-extension/commit/3e9807953b3d6fdc7b345414b0291e8a36dad097)）．TOTP の処理の `secret` の型は，この修正に含まれていなかった（B33）．
 - テスト: `tests/background.test.mjs` の「S7」．
 
 ### S8
@@ -204,7 +204,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 検索結果: [:228](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/background.js#L228)（行の `<tr[^>]*>([\s\S]*?)<\/tr>`），[:244](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/background.js#L244)（列の `<td[^>]*>([\s\S]*?)<\/td>`），[:248](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/background.js#L248)（列の中のタグを除く `<[^>]+>`）．
 - 根拠: いずれも，一致しなかった位置から一字ずつずらして探し直す．閉じない `<`，対にならない `『`，閉じない括弧，途中に長く続く区切り，`</tr>` の無い `<tr>`，`</td>` の無い `<td>`，閉じない `<style>`，区切りの後に長く続く空白で，入力長の 2 乗の時間がかかる．V8 で，閉じない `<` 2 万字に約 0.2 秒，対にならない `『` 2 万字に約 0.1 秒，閉じない括弧 8 万字に約 3.6 秒，`</tr>` の無い `<tr>` 4 万個に約 1 秒，閉じない `<style>` 4 万個に約 1.8 秒，区切りの後の空白 16 万字に約 6.3 秒かかった（Node 26.10.0，Core i7-1360P，3 回の中央値）．
 - 補足: 教員が書いた文字は，KULASIS がエスケープして HTML に出す（`<` は `&lt;` になる）．そのため，タグを除く `<[^>]+>` が遅くなる入力は，教員の入力からは作りにくい．
-- 対応: [fix/syllabus-parse](https://github.com/yumasansansan/kulms-extension/tree/fix/syllabus-parse) で，答えを変えずに線形の時間にした．2026-10-25 に，S4 とあわせて上流へ PR を送った（[#83](https://github.com/Radian0523/kulms-extension/pull/83)）．
+- 対応: [fix/syllabus-parse](https://github.com/yumakakei/kulms-extension/tree/fix/syllabus-parse) で，答えを変えずに線形の時間にした．2026-10-25 に，S4 とあわせて上流へ PR を送った（[#83](https://github.com/Radian0523/kulms-extension/pull/83)）．
   - 最初の修正（S4 と同じコミット）: 370 行と出版社の括弧は，最後の `>` や閉じ括弧より後ろを正規表現に渡さないようにした．433 行は `『` と `』` の位置で探し，書名の末尾は末尾から 1 字ずつ見て取り除いた．ランダムな 10 万件のページで古い実装と答えを突き合わせると，行の途中に U+2028 などの改行扱いの文字があるときを除いて一致した．そのとき古い実装は，『』を書名として読まなかった．
   - 続く修正: 正規表現そのものが線形になるよう，残りを書き換えた．閉じないものからは，残りを丸ごと一致させて探すのをやめる（その先に閉じるものは無いので，後ろのものも閉じない）．出版社のフォールバックは，出版社名を空白でない文字から始めて，区切りの後の空白と取り合わないようにした．区切りの後の空白の直後に出版社の語があるときに限り，これまでどおり最後の空白 1 字を含める．370 行と出版社の括弧も，渡す範囲を切る代わりに同じ書き方にした．新しい正規表現はいずれもオートマトンで線形と判定され，関わる文字だけでできたランダムな文字列（各 3 万件）で，元の正規表現と答えが一致した．
 - テスト: [tests/background.test.mjs](../tests/background.test.mjs) の「S8」（連なりの長さ n，2n，4n で数えた仕事量の伸びの次数．main では 2），[tests/large.test.mjs](../tests/large.test.mjs)（ランダムなバイト列 8MB の検索結果．閉じない `<tr>` が約 400 万字に 1 度出る），[tests/regexp.test.mjs](../tests/regexp.test.mjs)（正規表現のオートマトン）．
@@ -220,13 +220,13 @@ specification: the GNU General Public License, version 3 or any later version
 - 根拠: 拡張のすべての正規表現を，受理するオートマトンで調べて見つけた（recheck [[recheck]](#参考文献)．[tests/regexp.test.mjs](../tests/regexp.test.mjs)）．いずれも，一致しなかった位置から一字ずつずらして探し直す．`(` の続かない空白や閉じない `(`，末尾でない `=`，年の 4 桁が続く `[`（`]` が来ない），1 行に続く `collectionId`（`='…'` が無い）が長く続くと，入力長の 2 乗の時間がかかる．V8 で，空白 4 万字の科目名に約 0.9 秒，末尾でない `=` 4 万字に約 0.7 秒，日本語を含む 8 万字の科目名に約 0.3 秒，`collectionId` が続く 20 万字の onclick に約 0.8 秒（40 万字で約 3.3 秒）かかった（Node 26.10.0，Core i7-1360P，3 回の中央値）．
   - 曜日と時限の正規表現は，文字列が U+00FF までの文字だけのときは，V8 が直ちに失敗させる（曜日の文字がその範囲に無いため）．日本語を含む科目名では遅くなる．
 - 影響: 科目名とフォルダはページから，シークレットは保存された値から来る．引き金は異常に長い値であるため，発生する可能性は低い．content script の処理が止まると，そのページが固まる．
-- 対応: 正規表現そのものを，一度失敗した範囲を探し直さない書き方に改めた（[fix/backtracking-regexes](https://github.com/yumasansansan/kulms-extension/tree/fix/backtracking-regexes)）．ログインページの分を取り除く S1 の前半は，2026-10-25 に上流へ PR を送った（[#80](https://github.com/Radian0523/kulms-extension/pull/80)）．
+- 対応: 正規表現そのものを，一度失敗した範囲を探し直さない書き方に改めた（[fix/backtracking-regexes](https://github.com/yumakakei/kulms-extension/tree/fix/backtracking-regexes)）．ログインページの分を取り除く S1 の前半は，2026-10-25 に上流へ PR を送った（[#80](https://github.com/Radian0523/kulms-extension/pull/80)）．
   - `cleanCourseName()` は，`(` の続かない空白の連なりと，行末まで閉じない `(` からの残りを，丸ごと一致させてそのまま返し，末尾の (…) だけを取り除く．
   - 末尾の `=` は，その前の 1 字（または文字列の先頭）と一緒に一致させる（`(^|[^=])=+$` を `$1` に置き換える）．
   - 曜日と時限は，先に「曜日 時限 ]」を探し，同じ括弧の中（前の `]` から曜日まで）に，年の 4 桁が続く `[` か，曜日の直前の `[` があるかを確かめる．どの括弧の中も一度しか見ない．最初の書き換えでは，`[` を探す `indexOf` が括弧の外まで走っていたため，「月1]」が長く続くと 2 乗になった（数えた仕事量の次数 1.98）．下のテストの「月1]」の連なりは，これを確かめる．
   - フォルダの深さは，`collectionId` の後に `='…'` が無い行の残りを丸ごと一致させて，次の行へ進む．
   - 新しい正規表現はいずれもオートマトンで線形と判定された．関わる文字だけでできたランダムな文字列で，元の正規表現と答えが一致した（曜日と時限は 20 万件，ほかは各 3 万件．`cleanCourseName()` は前後の空白を除いた結果が一致し，関数はその結果を返す）．
-- ログインページの `src/auth-totp.js` のデコードは，このブランチでは直さない．S1 の前半のブランチ（[fix/totp-code-from-background](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-code-from-background)）が，そのデコードを background へ移して取り除くからで，ここで直すと同じ行を変えて衝突する．S1 の前半が background に置いたデコードの `/=+$/` は，そのブランチで同じように直した．そのため，S9 はこの 2 つのブランチがそろって直る．
+- ログインページの `src/auth-totp.js` のデコードは，このブランチでは直さない．S1 の前半のブランチ（[fix/totp-code-from-background](https://github.com/yumakakei/kulms-extension/tree/fix/totp-code-from-background)）が，そのデコードを background へ移して取り除くからで，ここで直すと同じ行を変えて衝突する．S1 の前半が background に置いたデコードの `/=+$/` は，そのブランチで同じように直した．そのため，S9 はこの 2 つのブランチがそろって直る．
 - テスト: [tests/regexp.test.mjs](../tests/regexp.test.mjs) の「S9」（オートマトン），[tests/runs.test.mjs](../tests/runs.test.mjs)（それぞれの連なりの長さ n，2n，4n で数えた仕事量の伸びの次数．main では 2.00，修正後は 1）．ログインページのデコードの件と，オートマトンの件は，S1 の前半とそろって通る．
 
 ### S10
@@ -257,7 +257,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 暗号学的な検証について: KULMS（Sakai）も KULASIS も，応答に署名を付与しない．したがって，拡張が依拠できる暗号学的な保証は TLS [[RFC8446]](#参考文献) のみであり，TLS が保証するのはデータの送信元のサーバーである．最終的な取得元が https であり，期待するホストであることを確かめれば，TLS による保証をそのまま利用できる．Chrome の拡張は，ホスト権限を宣言したホストとスキームに限り CORS を経ずに取得できる [[ChromeNetwork]](#参考文献) が，取得元の証明書そのものを参照する API は持たない．Firefox では，`webRequest.onHeadersReceived` の blocking リスナーの中で `webRequest.getSecurityInfo()` を呼ぶことにより，証明書チェーンを取得できる [[MDN-getSecurityInfo]](#参考文献)．これを用いれば，大学のホストの証明書（または発行者）を固定（ピン留め）できる．
 - 根拠: コードを読んだ．ハーネスの fetch は，Fetch 標準のリダイレクトの扱い（HTTP fetch と HTTP-redirect fetch），redirect-taint，CORS の判定 [[Fetch]](#参考文献) と，Chrome の拡張の取得の扱い [[ChromeNetwork]](#参考文献) に従い，content script の http への要求は混在コンテンツとして止める [[MixedContent]](#参考文献)．そのうえで，リダイレクトで別のオリジンや http から届いた応答の本文を拡張が読んだ場合に失敗とする（2026-10-14．[harness/net.mjs](../harness/net.mjs)）．ファズ対象 `site-contact` で確かめた（pages.json の取得が外部へリダイレクトされ，転送先が CORS で読み取りを許可した場合に，background はそれを LMS の応答として読む）．
 - 直し方: リダイレクトを想定しない取得には `redirect: "error"` を指定する．ログアウトの検知のためにリダイレクトを扱う `sakaiGet()` は，`redirect: "manual"` を指定して opaque-redirect の応答 [[Fetch]](#参考文献) をログアウトとみなすか，`res.url` のオリジンが `https://lms.gakusei.kyoto-u.ac.jp` であることを確かめてから使用する．
-- 対応: 応答を使う前に，最終的な取得元のオリジン（スキームとホスト）が求めた先と同じであることを確かめ，違えば取得の失敗として扱う（7 か所．[fix/redirect-origin](https://github.com/yumasansansan/kulms-extension/tree/fix/redirect-origin)）．2026-10-20 に，ブランチを v1.22.0 の上に作り直し，フォルダの取得の確かめを，取得を移した `fetchFolderAction()` に当て直した（「すべて展開」もここを通る）．2026-10-25 に上流へ PR を送った（[#82](https://github.com/Radian0523/kulms-extension/pull/82)）．
+- 対応: 応答を使う前に，最終的な取得元のオリジン（スキームとホスト）が求めた先と同じであることを確かめ，違えば取得の失敗として扱う（7 か所．[fix/redirect-origin](https://github.com/yumakakei/kulms-extension/tree/fix/redirect-origin)）．2026-10-20 に，ブランチを v1.22.0 の上に作り直し，フォルダの取得の確かめを，取得を移した `fetchFolderAction()` に当て直した（「すべて展開」もここを通る）．2026-10-25 に上流へ PR を送った（[#82](https://github.com/Radian0523/kulms-extension/pull/82)）．
 - テスト: `fuzz/known/site-contact/S12-redirect-elsewhere`（`tests/fuzz-inputs.test.mjs` が todo として流す）．
 
 ### S13
@@ -300,7 +300,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 根拠: タブ B でメモを追加し，続いてタブ A で追加すると，B のメモが消えた．完了チェックと非表示も同じ書き方をしている．
 - 影響: LMS を頻繁に複数のタブで開く利用者のデータが消える．
 - 直し方: 操作のたびに「最新を読む → 差分を当てる → 書く」にするか，`storage.onChanged` で他のタブと同期する．より良いのは，項目ごとのキーにするか，background が更新を一列に並べる方式．
-- 対応: `storage.onChanged` で，ほかのタブが保存した状態をメモリに取り込み，開いているパネルを描き直す．バックフォワードキャッシュから戻ったページは読み直す（[fix/sync-state-across-tabs](https://github.com/yumasansansan/kulms-extension/tree/fix/sync-state-across-tabs)，PR [#75](https://github.com/Radian0523/kulms-extension/pull/75)）．2026-10-13 に上流に取り込まれ（[`0a0683b`](https://github.com/Radian0523/kulms-extension/commit/0a0683b905fa924cc4931f58bd6e2e19d9302949)），v1.21.1 で出た．
+- 対応: `storage.onChanged` で，ほかのタブが保存した状態をメモリに取り込み，開いているパネルを描き直す．バックフォワードキャッシュから戻ったページは読み直す（[fix/sync-state-across-tabs](https://github.com/yumakakei/kulms-extension/tree/fix/sync-state-across-tabs)，PR [#75](https://github.com/Radian0523/kulms-extension/pull/75)）．2026-10-13 に上流に取り込まれ（[`0a0683b`](https://github.com/Radian0523/kulms-extension/commit/0a0683b905fa924cc4931f58bd6e2e19d9302949)），v1.21.1 で出た．
 - テスト: `tests/assignments.test.mjs` の「B1」の 4 件（メモ，完了チェック，削除，開いているパネルの表示）．
 
 ### B2
@@ -310,7 +310,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: 画面は「30日後に自動的に完全削除されます」と表示する．しかし 30 日後に消えるのは，課題を隠している**非表示の記録**の方である．そのため，サーバーの一覧にまだある課題は「遅延提出」や「その他」に戻ってくる．
 - 根拠: 31 日前に非表示にした課題 2 件が，どちらも一覧に戻った．
 - 直し方: 「隠し続ける」と「削除済みに 30 日表示する」を分ける．非表示の記録は，その課題が取得結果から消えたとき（あるいは締切から一定期間が過ぎたとき）に消す．
-- 対応: 30 日たった課題・クイズの記録は，削除日時だけの記録にして隠し続ける．メモは今までどおり，メモごと削除する（[fix/keep-dismissed-hidden](https://github.com/yumasansansan/kulms-extension/tree/fix/keep-dismissed-hidden)，PR [#76](https://github.com/Radian0523/kulms-extension/pull/76)）．2026-10-13 に上流に取り込まれ（[`f569e9d`](https://github.com/Radian0523/kulms-extension/commit/f569e9de9d23b1aefcef152b845c400fe74cff54)），v1.21.1 で出た．上流は #74 を閉じた．
+- 対応: 30 日たった課題・クイズの記録は，削除日時だけの記録にして隠し続ける．メモは今までどおり，メモごと削除する（[fix/keep-dismissed-hidden](https://github.com/yumakakei/kulms-extension/tree/fix/keep-dismissed-hidden)，PR [#76](https://github.com/Radian0523/kulms-extension/pull/76)）．2026-10-13 に上流に取り込まれ（[`f569e9d`](https://github.com/Radian0523/kulms-extension/commit/f569e9de9d23b1aefcef152b845c400fe74cff54)），v1.21.1 で出た．上流は #74 を閉じた．
 - テスト: `tests/assignments.test.mjs` の「B2」（削除済みセクションから外れることも確かめる）と，31 日前に削除したメモがメモごと消えることを確かめるテスト．
 
 ### B3
@@ -320,7 +320,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: `(priority[u] || 99)` は，期限切れの優先度 0 を 99 として扱う．そのため，期限切れの課題がある科目が，同じ科目の他の課題の色で塗られる．
 - 根拠: 「期限切れ + 先の課題」は灰色，「期限切れ + 緑の課題」は緑になった．
 - 直し方: `??` を使うか，`in` で確かめる．
-- 対応: 急ぐ順の表に無いときだけ 99 とし，`in` で確かめる（[fix/sidebar-overdue-color](https://github.com/yumasansansan/kulms-extension/tree/fix/sidebar-overdue-color)）．
+- 対応: 急ぐ順の表に無いときだけ 99 とし，`in` で確かめる（[fix/sidebar-overdue-color](https://github.com/yumakakei/kulms-extension/tree/fix/sidebar-overdue-color)）．
 - テスト: `tests/assignments.test.mjs` の「B3」．
 
 ### B4
@@ -335,7 +335,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 根拠: 3 秒で 15 回，1.5 秒で 8 回の変更が起きた．全科目に隠すツールがある場合は 1 回で止まる．
 - 影響: LMS を開いている間，CPU と電池を使い続ける（この機能は既定でオフ）．
 - 直し方: 処理済みの印を明示的に付ける．並びが変わるときだけ並べ替える．監視はサイドバーに絞る．自分の変更は `takeRecords()` で読み捨てる．
-- 対応: 表示ツールがすでにその順で並んでいれば付け直さず，処理の後に自分の変更の通知を `takeRecords()` で読み捨てる（[fix/tool-visibility-loop](https://github.com/yumasansansan/kulms-extension/tree/fix/tool-visibility-loop)）．効いていなかった処理中のフラグは外した．監視の範囲は P3 で扱う．
+- 対応: 表示ツールがすでにその順で並んでいれば付け直さず，処理の後に自分の変更の通知を `takeRecords()` で読み捨てる（[fix/tool-visibility-loop](https://github.com/yumakakei/kulms-extension/tree/fix/tool-visibility-loop)）．効いていなかった処理中のフラグは外した．監視の範囲は P3 で扱う．
 - テスト: `tests/sidebar.test.mjs` の「B4」と，`fuzz/known/sidebar/B4-every-tool-shown`（`tests/fuzz-inputs.test.mjs` が todo として流す）．ファズ対象 `sidebar` が，ページの時計を進めたときに見つけた（再処理が止まらず，仕事が上限を超える）．
 
 ### B5
@@ -345,7 +345,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: v1.18.0 以降，manifest は `vendor/jsqr.min.js` と `vendor/qrcode-gen.js` を参照している．しかし Safari への同期と Xcode のリソースには `vendor/` が無い．そのため Safari では，auth.iimc の登録補助（jsQR と同じ組）と QR 表示が動かないはずである（Safari 実機では未確認）．
 - 根拠: コピーで `build.sh safari` を実行すると，manifest が参照する 2 ファイルが Resources に無かった．
 - 直し方: 同期の対象に `vendor` を加える．あわせて，各ビルド出力に manifest の参照するファイルが揃っているかを CI で検査する．
-- 対応: 拡張機能の動作に必要なものを build.sh の 1 か所に並べ，Safari への同期と zip の両方でそれを使う（[fix/build-contents](https://github.com/yumasansansan/kulms-extension/tree/fix/build-contents)，B6 と同じ）．上流は 2026-10-13 に，この指摘をもとに同じ形の修正を自ら入れ（[`97a8746`](https://github.com/Radian0523/kulms-extension/commit/97a87462f3ab2950867ef53c2171713a77a7b3a8)），v1.21.1 で出た．あわせて Safari の Resources を src に揃えた（M4）．
+- 対応: 拡張機能の動作に必要なものを build.sh の 1 か所に並べ，Safari への同期と zip の両方でそれを使う（[fix/build-contents](https://github.com/yumakakei/kulms-extension/tree/fix/build-contents)，B6 と同じ）．上流は 2026-10-13 に，この指摘をもとに同じ形の修正を自ら入れ（[`97a8746`](https://github.com/Radian0523/kulms-extension/commit/97a87462f3ab2950867ef53c2171713a77a7b3a8)），v1.21.1 で出た．あわせて Safari の Resources を src に揃えた（M4）．
 - テスト: `tests/build.test.mjs` の「B5」．
 
 ### B6
@@ -355,7 +355,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: 除外リストに `node_modules/`，`package.json`，`bun.lock`，`eslint.config.js` が無い．bun に移行してからは開発者の手元に `node_modules/` があるので，ストアに出す zip に開発用の依存が入る．
 - 根拠: `node_modules` があるコピーで `build.sh chrome` を実行すると，4 つとも zip に入った．
 - 直し方: 除外リスト方式をやめ，入れるものを列挙する（manifest.json，background.js，popup.*，styles.css，src，vendor，icons，_locales）．
-- 対応: そのとおりに列挙し，zip には今までどおり LICENSE も入れる（[fix/build-contents](https://github.com/yumasansansan/kulms-extension/tree/fix/build-contents)，B5 と同じ）．Chrome と Firefox の zip に開発用のファイルが入らず，Safari の Resources に manifest の参照するファイルがすべて揃うことを確かめた．上流の修正は B5 と同じ（[`97a8746`](https://github.com/Radian0523/kulms-extension/commit/97a87462f3ab2950867ef53c2171713a77a7b3a8)，v1.21.1）．
+- 対応: そのとおりに列挙し，zip には今までどおり LICENSE も入れる（[fix/build-contents](https://github.com/yumakakei/kulms-extension/tree/fix/build-contents)，B5 と同じ）．Chrome と Firefox の zip に開発用のファイルが入らず，Safari の Resources に manifest の参照するファイルがすべて揃うことを確かめた．上流の修正は B5 と同じ（[`97a8746`](https://github.com/Radian0523/kulms-extension/commit/97a87462f3ab2950867ef53c2171713a77a7b3a8)，v1.21.1）．
 - テスト: `tests/build.test.mjs` の「B6」．
 
 ### B7
@@ -366,7 +366,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 課題ツールの対応表を，クイズにも当てはめる．
   - サイドバーに無い科目では，項目ごとに `pages.json` を直列に取りに行く．そして解決した URL をキャッシュに書き戻さないので，パネルを開くたびに繰り返す．
 - 直し方: 地図は種類ごとに当てる．解決は科目ごとに 1 回，並行して行い，結果をキャッシュに残す．
-- 対応: 課題には課題ツールの，クイズにはテスト・クイズツールの地図を当てる．地図に無い科目の課題は，科目ごとに 1 回だけ並行して引き，キャッシュが読んだときのままなら，タイムスタンプを変えずにそこへ残す（[fix/cached-tool-links](https://github.com/yumasansansan/kulms-extension/tree/fix/cached-tool-links)）．
+- 対応: 課題には課題ツールの，クイズにはテスト・クイズツールの地図を当てる．地図に無い科目の課題は，科目ごとに 1 回だけ並行して引き，キャッシュが読んだときのままなら，タイムスタンプを変えずにそこへ残す（[fix/cached-tool-links](https://github.com/yumakakei/kulms-extension/tree/fix/cached-tool-links)）．
 - テスト: `tests/assignments.test.mjs` の「B7」の 2 件（クイズのリンク，サイドバーに無い科目の課題を 1 回だけ引いて残すこと）．
 
 ### B8
@@ -376,7 +376,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: 描画のたびにストレージを非同期に読み，読み終わったときにバナーを付け足す．そのとき，描画が同じままであるか，現在のタブが課題一覧であるかを確かめていない．
 - 根拠: 2 回続けて描画すると，バナーが 2 個から 4 個になった．設定タブにも現れた．
 - 直し方: 描画ごとに世代番号を持たせて照合する．あるいは，バナーを出すかどうかを初期化時に一度だけ読む．
-- 対応: 描画のときにバナーの場所に目印を置き，ストレージを読み終えたときに，目印がまだパネルの中にあるときに限りバナーに置き換える（[fix/assignment-banners](https://github.com/yumasansansan/kulms-extension/tree/fix/assignment-banners)）．描画し直すか別のタブに移ると，内容とともに目印も消える．
+- 対応: 描画のときにバナーの場所に目印を置き，ストレージを読み終えたときに，目印がまだパネルの中にあるときに限りバナーに置き換える（[fix/assignment-banners](https://github.com/yumakakei/kulms-extension/tree/fix/assignment-banners)）．描画し直すか別のタブに移ると，内容とともに目印も消える．
 - テスト: `tests/assignments.test.mjs` の「B8」の 2 件（2 回続けて描画したとき，設定タブに移ったとき）．
 
 ### B9
@@ -385,7 +385,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 場所: [src/assignments.js:2891-2893](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/assignments.js#L2891-L2893)，[:3043-3047](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/assignments.js#L3043-L3047)，[:577](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/assignments.js#L577)
 - 何が起きるか: 読み込み中に `loadAssignments` を呼ぶと，何もせずに返る．そのため，popup の更新ボタンは成功と表示するが，実際には更新していない．提出直後に強制する再取得も，同じ理由で捨てられることがある．
 - 直し方: 進行中の Promise を返す．強制更新の要求は，実行中の処理が終わった後に 1 回実行する．
-- 対応: そのとおりに直し，続けて要求された強制更新は 1 回にまとめる（[fix/refresh-while-loading](https://github.com/yumasansansan/kulms-extension/tree/fix/refresh-while-loading)）．読み込み中かどうかを表す `isLoading` は，B1 の修正がタブ間の同期で読むので残し，読み込みの間 true にする．
+- 対応: そのとおりに直し，続けて要求された強制更新は 1 回にまとめる（[fix/refresh-while-loading](https://github.com/yumakakei/kulms-extension/tree/fix/refresh-while-loading)）．読み込み中かどうかを表す `isLoading` は，B1 の修正がタブ間の同期で読むので残し，読み込みの間 true にする．
 - テスト: `tests/assignments.test.mjs` の「B9」．
 
 ### B10
@@ -398,7 +398,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 置換文字列の `` $` `` と `$'` は，一致の前と後の文字列を差し込む．置き場所が 2 つある文では，前の置換が差し込んだ文字列の中にある後の置き場所の名前を，後の置換がまた置き換えるので，結果の長さと仕事は値の長さの 2 乗（`` $` ``）や 3 乗（`$'`）で伸びる．`$'` を 256 回繰り返した値を `remainHoursMins` の 2 つの置き場所に入れると，結果は約 7,600 万文字になる．
 - 根拠: 後半は，前半を直したブランチを読む過程で判明し，ファズ対象 `i18n` もそのブランチで見つけた（2026-10-07，期待する結果と比べる確かめ方にしてから）．伸びは，ファズ対象 `i18n` が段で見つけた（2026-10-07．仕事の次数は，`` $` `` で 1.98，`$'` で 2.99）．
 - 直し方: メッセージを 1 回だけ置き換え，値は関数で返す．
-- 対応: メッセージを 1 回だけ置き換え，値は関数で返してそのまま入れる（[fix/i18n-lookup](https://github.com/yumasansansan/kulms-extension/tree/fix/i18n-lookup)，B15，B21 と同じブランチ）．
+- 対応: メッセージを 1 回だけ置き換え，値は関数で返してそのまま入れる（[fix/i18n-lookup](https://github.com/yumakakei/kulms-extension/tree/fix/i18n-lookup)，B15，B21 と同じブランチ）．
 - テスト: `fuzz/known/i18n/B10-placeholder-in-value`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/i18n.test.mjs` の「B10」の 4 件（settings.js と popup.js の `t()` が，値をそのまま入れることと，仕事が値の長さに線形に伸びること）．
 
 ### B11
@@ -407,7 +407,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 場所: [src/textbooks.js:368-373](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/textbooks.js#L368-L373)
 - 何が起きるか: 名前が同じ科目があると，後の科目の項目が前の科目の項目を上書きし，一覧には 1 つしか出ない．
 - 直し方: サイト ID をキーにし，表示名は別に持つ．
-- 対応: そのとおりに直した（[fix/textbooks-by-site](https://github.com/yumasansansan/kulms-extension/tree/fix/textbooks-by-site)）．以前に科目名をキーにして保存したキャッシュは，表示名を持たないので，キーを表示名として読む．
+- 対応: そのとおりに直した（[fix/textbooks-by-site](https://github.com/yumakakei/kulms-extension/tree/fix/textbooks-by-site)）．以前に科目名をキーにして保存したキャッシュは，表示名を持たないので，キーを表示名として読む．
 - テスト: `tests/assignments.test.mjs` の「B11」と，科目名をキーにしたキャッシュを描画するテスト．
 
 ### B12
@@ -419,7 +419,7 @@ specification: the GNU General Public License, version 3 or any later version
   - `kulms-tool-config` の値に `hasOwnProperty` という名前の項目があると，TypeError になる．項目がオブジェクトでない場合，表示の切り替えが strict モードでそれにプロパティを置こうとして TypeError になる．
   - 提出を検知する submit-detect.js は，提出ボタンが押されたときに `kulms-submitted-ids` を読み，配列でない値（文字列など）の `push` を呼んで TypeError になる．提出は完了として記録されない（2026-10-13 にファズ対象 `submission` で確かめた）．
 - 直し方: 読んだ値の形を確かめ，`Object.hasOwn` を使う．拡張の状態は，可能な限り chrome.storage に置く．
-- 対応: 提出の ID は文字列の配列だけを使い，それ以外の要素は捨てる．ツールの設定は，オブジェクトでなければ空とみなし，科目の設定の有無は `Object.prototype.hasOwnProperty.call` で確かめる（[fix/web-storage-values](https://github.com/yumasansansan/kulms-extension/tree/fix/web-storage-values)）．top-favbar.js の同じ読み方と submit-detect.js の提出の ID の一覧も，同じブランチの続く修正で同じように直した（2026-10-14）．
+- 対応: 提出の ID は文字列の配列だけを使い，それ以外の要素は捨てる．ツールの設定は，オブジェクトでなければ空とみなし，科目の設定の有無は `Object.prototype.hasOwnProperty.call` で確かめる（[fix/web-storage-values](https://github.com/yumakakei/kulms-extension/tree/fix/web-storage-values)）．top-favbar.js の同じ読み方と submit-detect.js の提出の ID の一覧も，同じブランチの続く修正で同じように直した（2026-10-14）．
 - テスト: `tests/assignments.test.mjs` の「B12」（提出の ID）と，`tests/sidebar.test.mjs` の「B12」の 2 件（ツールの設定）と，`fuzz/known/submission/B12-ids-not-a-list`（`tests/fuzz-inputs.test.mjs` が todo として流す）．
 
 ### B13
@@ -428,7 +428,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 場所: [background.js:318-324](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/background.js#L318-L324)
 - 何が起きるか: 科目名検索の結果に，名前が完全一致も部分一致もしない候補しか無くても，先頭の 1 件を返す．そのため，別の科目の教科書がシラバスへのリンク付きで表示されうる．コメントでは意図した動作とされているので，設計を見直す候補として扱う．
 - 直し方: 一致が無いときは「シラバス未登録」を表示する．あるいは教員名が一致するときだけ採用する．
-- 対応: 名前の一致が無いときは，Sakai のサイト連絡先の教員名が一致する候補に限って採り，教員名が分からないか一致する候補が無ければ採らない（シラバス未登録になる）ようにした（[fix/syllabus-last-resort](https://github.com/yumasansansan/kulms-extension/tree/fix/syllabus-last-resort)）．PR で相談する点：これまでの動作は，コードのコメントで意図したものとされている．名前の書き方が違い，教員名も得られない科目は，これまで正しい科目を選べていた場合でも，シラバス未登録になる．
+- 対応: 名前の一致が無いときは，Sakai のサイト連絡先の教員名が一致する候補に限って採り，教員名が分からないか一致する候補が無ければ採らない（シラバス未登録になる）ようにした（[fix/syllabus-last-resort](https://github.com/yumakakei/kulms-extension/tree/fix/syllabus-last-resort)）．PR で相談する点：これまでの動作は，コードのコメントで意図したものとされている．名前の書き方が違い，教員名も得られない科目は，これまで正しい科目を選べていた場合でも，シラバス未登録になる．
 - テスト: `tests/background.test.mjs` の「B13」（名前がどれも一致しない検索の結果から，科目の教員が担当する候補を選び，教員名が分からなければ選ばない．todo）．
 
 ### B14
@@ -437,7 +437,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 場所: [background.js:148-183](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/background.js#L148-L183)
 - 根拠: `𠮷野家` は `野家` として検索される．変換表は Shift_JIS のデコードから作るので，Shift_JIS の符号化器なら符号を持つ U+00A5（¥），U+203E（‾），U+2212（−）も持たず，同じく落ちる．
 - 直し方: ブラウザが Shift_JIS のフォームを送るときと同じく符号化する．Encoding Standard の Shift_JIS の符号化器 [[Encoding]](#参考文献) のとおり，U+00A5 と U+203E は 1 バイトの 0x5C と 0x7E に，U+2212 は U+FF0D の符号に，U+0080 は 0x80 にし，符号の無い文字は，URL Standard の percent-encode after encoding [[URL]](#参考文献) のとおり，文字参照（`&#<符号位置>;`）にして送る．
-- 対応: そのようにした（[fix/shift-jis-encode](https://github.com/yumasansansan/kulms-extension/tree/fix/shift-jis-encode)）．対にならないサロゲートは U+FFFD として扱う．KULASIS が文字参照の検索語をどう扱うかは確かめていないが，利用者が KULASIS の検索の画面で同じ語を入れたときに，ブラウザが送るものと同じである．
+- 対応: そのようにした（[fix/shift-jis-encode](https://github.com/yumakakei/kulms-extension/tree/fix/shift-jis-encode)）．対にならないサロゲートは U+FFFD として扱う．KULASIS が文字参照の検索語をどう扱うかは確かめていないが，利用者が KULASIS の検索の画面で同じ語を入れたときに，ブラウザが送るものと同じである．
 - テスト: `tests/background.test.mjs` の「B14」の 2 件（文字が落ちないこと．U+00A5，U+203E，U+2212，U+0080，𠮷，対にならないサロゲートを，それぞれブラウザと同じに符号化すること）．
 
 ### B15
@@ -447,7 +447,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: 読み込んだ messages.json を `__kulmsOverrideMessages[key]` で引くので，`constructor`，`toString`，`hasOwnProperty` などのキーは Object.prototype の関数に当たる．その `message` は undefined であるため，`t()` は文字列ではなく undefined を返す．現在の呼び出しではキーが定数であるため，表面化していない．
 - 根拠: ファズ対象 `i18n` が，起動から 1 秒足らず（390 回目）で見つけた．
 - 直し方: `Object.hasOwn(messages, key)` で引く．
-- 対応: 辞書自身のキーだけを引き，それ以外は `chrome.i18n.getMessage` に任せる（[fix/i18n-lookup](https://github.com/yumasansansan/kulms-extension/tree/fix/i18n-lookup)，B10，B21 と同じブランチ）．
+- 対応: 辞書自身のキーだけを引き，それ以外は `chrome.i18n.getMessage` に任せる（[fix/i18n-lookup](https://github.com/yumakakei/kulms-extension/tree/fix/i18n-lookup)，B10，B21 と同じブランチ）．
 - テスト: `fuzz/known/i18n/B15-hasOwnProperty`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/i18n.test.mjs` の「B15」（popup の `t()`）．
 
 ### B16
@@ -457,7 +457,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: 提出へのリンクや URL のクエリから ID を取り出すとき，`decodeURIComponent` を例外の処理なしに呼ぶ．`%` の後に 16 進数が続かないリンクがあると URIError で止まり，提出一覧の状態アイコンの装飾がその場で途切れる．URL のクエリに壊れた `%` があると，採点画面の起動そのものが止まる．
 - 根拠: ファズ対象 `grading-status` が，約 6 万回目（10 秒）で見つけた．ファズ対象 `grading-pages`（2026-10-14 に加えた）では，ページのクエリ，課題へのリンク，表の提出へのリンクで同じことが起きる．
 - 直し方: 失敗した場合は元の文字列を使う（あるいは `URLSearchParams` で読む）．
-- 対応: デコードできないときは，元の文字列をそのまま使う（[fix/grading-ta-input](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-ta-input)，B18 と同じブランチ）．
+- 対応: デコードできないときは，元の文字列をそのまま使う（[fix/grading-ta-input](https://github.com/yumakakei/kulms-extension/tree/fix/grading-ta-input)，B18 と同じブランチ）．
 - テスト: `fuzz/known/grading-status/B16-malformed-percent`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/grading-ta.test.mjs` の「B16」．
 
 ### B17
@@ -469,9 +469,9 @@ specification: the GNU General Public License, version 3 or any later version
   - メモの一覧は `loadMemos()` が `result[MEMO_KEY] || []` として読むので，保存された値が配列でなく，偽でもないとき（文字列やオブジェクトなど）は，それがそのまま一覧になる．描画が `memos.forEach` を呼ぶ箇所で TypeError になり，課題パネルの描画全体が止まる．popup も，長さを持つ値（文字列など）では一覧が止まる．
   - メモの欄も，拡張が書いた型であるものとして使う．ID は非表示のキーを作るために，本文，期限，科目の ID と名前は表示のために，文字列か数にする．JSON が返す，自分の `toString` を持つオブジェクト（`{ toString: 0 }` など）は文字列にも数にもできない [[ECMA-262]](#参考文献) ので，そうした値が欄に 1 つでもあると TypeError になり，課題パネルも popup も描画が止まる．課題パネルでは ID，本文，期限のいずれでも止まり，期限のあるメモでは科目の ID，期限か科目の ID のあるメモでは科目名でも止まる．popup では ID と期限のいずれでも止まり，期限のあるメモでは本文，科目の ID，科目名でも止まる（期限の無いメモは，これらを表示しない）．
   - 値は拡張自身のストレージから来るが，旧版や，計画中のスマホ版との同期，ストレージの破損などで 1 件でも壊れると，パネルを開けない状態が続く．
-- 根拠: ファズ対象 `assignments` が，Linux で約 2,500 回目（9 秒）に null のメモを見つけた．配列でない一覧は，2026-10-09 の毎日のファジング（[run 37853268307](https://github.com/yumasansansan/kulms-extension-fuzz/actions/runs/37853268307)）が見つけた．欄の値は，2026-10-14 の毎日のファジング（[run 38636298848](https://github.com/yumasansansan/kulms-extension-fuzz/actions/runs/38636298848)）で，ファズ対象 `assignments` が，本文が `{ toString: 0 }` のメモで見つけた．どの欄で止まるかは，欄ごとに確かめた．
+- 根拠: ファズ対象 `assignments` が，Linux で約 2,500 回目（9 秒）に null のメモを見つけた．配列でない一覧は，2026-10-09 の毎日のファジング（[run 37853268307](https://github.com/yumakakei/kulms-extension-fuzz/actions/runs/37853268307)）が見つけた．欄の値は，2026-10-14 の毎日のファジング（[run 38636298848](https://github.com/yumakakei/kulms-extension-fuzz/actions/runs/38636298848)）で，ファズ対象 `assignments` が，本文が `{ toString: 0 }` のメモで見つけた．どの欄で止まるかは，欄ごとに確かめた．
 - 直し方: 読み込んだ値が配列でなければ空の一覧とし，一覧から，オブジェクトでない要素を取り除く（`normalizeMemo()` で null や数値を捨てる）．メモの欄の型も正す．
-- 対応: `normalizeMemo()` は，オブジェクトでも文字列でもないものに null を返し，呼び出し元（課題パネルの 4 か所と popup の 1 か所）はそれを飛ばす．`loadMemos()` は配列でない値を空の一覧とみなし，popup は配列でない値ではメモを描かない（[fix/invalid-memo](https://github.com/yumasansansan/kulms-extension/tree/fix/invalid-memo)）．`normalizeMemo()` は欄の型も正す．表示や連結に使う欄（本文，科目の ID と名前）は文字列でなければ空文字列に（有限の数は文字列にする），期限は有限の数でなければ null に，ID は文字列か有限の数でなければ null にする（2026-10-15．同じブランチの続く修正）．
+- 対応: `normalizeMemo()` は，オブジェクトでも文字列でもないものに null を返し，呼び出し元（課題パネルの 4 か所と popup の 1 か所）はそれを飛ばす．`loadMemos()` は配列でない値を空の一覧とみなし，popup は配列でない値ではメモを描かない（[fix/invalid-memo](https://github.com/yumakakei/kulms-extension/tree/fix/invalid-memo)）．`normalizeMemo()` は欄の型も正す．表示や連結に使う欄（本文，科目の ID と名前）は文字列でなければ空文字列に（有限の数は文字列にする），期限は有限の数でなければ null に，ID は文字列か有限の数でなければ null にする（2026-10-15．同じブランチの続く修正）．
 - テスト: `fuzz/known/assignments/B17-null-memo`，`B17-memos-not-a-list`，`B17-memo-text-object`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/assignments.test.mjs` の「B17」の 6 件（null，配列でない一覧，欄に文字列にできない値．それぞれ課題パネルと popup）．
 
 ### B18
@@ -482,7 +482,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 提出の ID は，型を確かめずに状態の表のプロパティのキーにし（`parseGraderSubmissions()`），状態の文字の無い提出を採点待ちとみなすときは，提出日時を文字列に連結する（`buildStatusLabel()`）．どちらも，`toString` を関数でない値として自分に持つオブジェクトか，それを含む配列で，同じ TypeError になる [[ECMA-262]](#参考文献)．ブリッジはこの 2 つを，真と見なせる値ならそのまま渡すので（B24），応答を偽らなくても，Sakai の採点画面の要素（`originalSubmissions`）にそうした値があれば起きる．
 - 根拠: ファズ対象 `grading-status` が，Linux で見つけた．ブリッジを通る経路は，2026-10-28 の CI（40626078453）で，ファズ対象 `grading-pages` が 4 秒（163 回）で見つけた（ID が自分の `toString` を持つオブジェクトである提出）．
 - 直し方: ページから届いた値は型を確かめてから使う（文字列でなければ空として扱う）．
-- 対応: 届いた提出は，ブリッジが送るのと同じ形に揃える（文字列の項目は文字列，真偽の項目は真偽値）．`stripStatusIcon()` も文字列でないものを空として扱う（[fix/grading-ta-input](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-ta-input)，B16 と同じブランチ）．ブリッジを通る経路の ID と提出日時もこの揃えで直ることは，2026-10-29 に，このブランチの拡張で `grading-pages` の既知の入力と 40626078453 の入力を流して確かめた．
+- 対応: 届いた提出は，ブリッジが送るのと同じ形に揃える（文字列の項目は文字列，真偽の項目は真偽値）．`stripStatusIcon()` も文字列でないものを空として扱う（[fix/grading-ta-input](https://github.com/yumakakei/kulms-extension/tree/fix/grading-ta-input)，B16 と同じブランチ）．ブリッジを通る経路の ID と提出日時もこの揃えで直ることは，2026-10-29 に，このブランチの拡張で `grading-pages` の既知の入力と 40626078453 の入力を流して確かめた．
 - テスト: `fuzz/known/grading-status/B18-status-object` と `fuzz/known/grading-pages/B18-submission-id-unconvertible`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/grading-ta.test.mjs` の「B18」（ページのスクリプトがブリッジの代わりに答える）．
 
 ### B19
@@ -506,7 +506,7 @@ specification: the GNU General Public License, version 3 or any later version
   クイズでも，null の項目があると同じことが起きる．科目の一覧の経路は，13 本の修正をすべて当てた拡張のファジングで見つけた（`site.json` の応答が `null` だった）．描画で止まる経路は，2026-10-13 の 30 分ずつの毎日のファジングが見つけた（課題の名前が `{"toString": …}` だった）．クイズの取得が警告も出さずに捨てる誤りは，拡張が捕まえた誤りも見る検出器（「fuzz リポジトリの仕組み」）で検出できるようになった．
 - 見立て: Sakai の API がこの形を返すことは，ほとんど考えられない．ただし，期限を知らせる拡張において，科目ごと期限の一覧から黙って消えることは重大な失敗である．
 - 直し方: 応答と項目の形を確かめ，形の崩れた項目だけを飛ばす．文字列の項目は，文字列のときだけ使う．
-- 対応: 応答の一覧は配列のときだけ読み，オブジェクトでない項目は飛ばす．文字列の欄は，文字列か数のときだけ使う．日時は，数か数の文字列で，Date で表せるときだけ使う．ID の無い課題には個別の API を呼ばない．課題ツールの URL と教科書の科目一覧も，同じように直した（[fix/sakai-answer-shape](https://github.com/yumasansansan/kulms-extension/tree/fix/sakai-answer-shape)）．
+- 対応: 応答の一覧は配列のときだけ読み，オブジェクトでない項目は飛ばす．文字列の欄は，文字列か数のときだけ使う．日時は，数か数の文字列で，Date で表せるときだけ使う．ID の無い課題には個別の API を呼ばない．課題ツールの URL と教科書の科目一覧も，同じように直した（[fix/sakai-answer-shape](https://github.com/yumakakei/kulms-extension/tree/fix/sakai-answer-shape)）．
 - テスト: `fuzz/known/assignments/B19-null-assignment` と `B19-title-object`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/assignments.test.mjs` の「B19」の 4 件（課題，クイズ，科目の一覧，描画）．修正ブランチ（v1.21.1 に当てたもの）で，描画の 1 件も通る．
 
 ### B20
@@ -517,7 +517,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 根拠: ファズ対象 `site-contact` が，拡張の捕まえたプログラムの誤りも失敗とするようにした最初の実行で見つけた（pages.json が `[null]` だった）．
 - 見立て: Sakai がこの形を返すことは，ほとんど考えられない．失われるのも，同名の科目を教員名で絞り込む手がかりのみであるため，影響は小さい．
 - 直し方: オブジェクトでないページと，配列でない `tools` を飛ばす．
-- 対応: 配列でない pages.json，オブジェクトでないページとツール，配列でない `tools` を飛ばす．`placementId` は，空でない文字列のときだけ使う（[fix/site-contact-pages](https://github.com/yumasansansan/kulms-extension/tree/fix/site-contact-pages)）．
+- 対応: 配列でない pages.json，オブジェクトでないページとツール，配列でない `tools` を飛ばす．`placementId` は，空でない文字列のときだけ使う（[fix/site-contact-pages](https://github.com/yumakakei/kulms-extension/tree/fix/site-contact-pages)）．
 - テスト: `fuzz/known/site-contact/B20-null-page`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/background.test.mjs` の「B20」．
 
 ### B21
@@ -527,7 +527,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: `t()` は，置換値を `if (substitutions && entry.placeholders)` で確かめる．そのため，1 つだけ渡した値が空文字列だと置換しない．たとえば `t("sectionDanger", "")` は `$HOURS$時間以内` を返す．配列で渡した `[""]` なら空文字列が入るので，渡し方によって結果が食い違う．現在の呼び出しはいずれも配列で渡すため，表面化していない．
 - 根拠: ファズ対象 `i18n` の確かめ方を，値が結果のどこかにあるかを見るものから，期待する結果と比べるものに変えた時点で見つけた．
 - 直し方: `substitutions != null` で確かめる．
-- 対応: 値が null か undefined のときだけ置換しない（[fix/i18n-lookup](https://github.com/yumasansansan/kulms-extension/tree/fix/i18n-lookup)，B10，B15 と同じブランチ）．
+- 対応: 値が null か undefined のときだけ置換しない（[fix/i18n-lookup](https://github.com/yumakakei/kulms-extension/tree/fix/i18n-lookup)，B10，B15 と同じブランチ）．
 - テスト: `fuzz/known/i18n/B21-empty-value`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/i18n.test.mjs` の「B21」の 2 件（settings.js と popup.js の `t()`）．
 
 ### B22
@@ -537,7 +537,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: `encryptSecret()` は，暗号文を `btoa` に渡す前に `String.fromCharCode(...bytes)` で文字列にする．スプレッドで渡す引数の数にはエンジンの上限があり（V8 で約 12.5 万），それより長いシークレットでは `RangeError`（Maximum call stack size exceeded）になる．`kulms-totp-save` はエラーを返し，何も保存しない．実際の TOTP シークレットは 32 字程度であるため，利用者がこの上限に達することはほとんどない．
 - 根拠: background の対象が，入力の初めの TOTP の保存内容を入力から作るようにした時点で，そのテストが 6.5 万字のシークレットで見つけた（ハーネスは組み込み関数を包んで引数をもう一度渡すため，上限が約 6 万バイトに下がる）．Node だけでも，12.6 万バイトから同じ例外になる．TOTP の登録補助も，ページの sessionStorage に保留された長いシークレットを，登録が済んだと書くページで保存させる．ファズ対象 `totp-register` が，2026-10-15 の CI（38743594130）と毎日のファジング（38802566900）でこれを見つけた．
 - 直し方: 暗号文を少しずつ文字列にする．
-- 対応: 8,192 バイトずつ `String.fromCharCode.apply` で文字列にする関数を加え，暗号文と IV の両方に使う（[fix/long-totp-secret](https://github.com/yumasansansan/kulms-extension/tree/fix/long-totp-secret)）．
+- 対応: 8,192 バイトずつ `String.fromCharCode.apply` で文字列にする関数を加え，暗号文と IV の両方に使う（[fix/long-totp-secret](https://github.com/yumakakei/kulms-extension/tree/fix/long-totp-secret)）．
 - テスト: `fuzz/known/background-message/B22-long-secret`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/totp.test.mjs` の「B22」（20 万字のシークレットを保存して読み出す）．
 
 ### B23
@@ -547,7 +547,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: ツール表示管理とサイドバーの幅は，拡張の状態を LMS のページの localStorage に書く．localStorage は，ページ自身のデータやページのスクリプト（攻撃者のものも）でいつでも埋められ，書き換えられる．上限（Storage 標準は localStorage と sessionStorage の保存領域ごとに 5 MiB を推奨値とする [[Storage]](#参考文献)．ハーネスは jsdom の既定の 500 万コード単位とする）まで埋まっていると，`setItem()` が QuotaExceededError を投げる [[HTML]](#参考文献)．拡張はこれを捕まえないので，ツールの切り替えは例外で止まってツールが動かず，ドラッグした幅は保存されない（どちらもイベントの処理の中で捕まえられない例外になる）．提出の検知も，提出の目印を書く sessionStorage が埋まっていると例外で止まり，提出は完了として記録されない．TOTP の登録補助も，読み取ったシークレットを置く sessionStorage が埋まっていると，コードを入力せずに未処理の拒否で止まる．課題パネルは，開くときに sessionStorage に開いた状態を書くため，埋まっていると開いた直後に例外で止まり，課題を読み込まない．
 - 根拠: ファズ対象 `sidebar` が，ページのデータで localStorage を埋めた入力で見つけた．提出の検知はファズ対象 `submission` で，登録補助は `totp-register` で確かめた．
 - 直し方: 拡張の状態はページの localStorage ではなく `chrome.storage` に置く（ページから読めず，書き換えられない．B12 の直し方と同じ）．書き込みが失敗しうる箇所では例外を受け，状態をメモリに残して続ける．
-- 対応: 埋まりうる Web Storage への書き込みで例外を受け，書けないまま処理を続ける（[fix/storage-full](https://github.com/yumasansansan/kulms-extension/tree/fix/storage-full)）．ツールの設定とサイドバーの幅は，埋まった localStorage には保存されない．状態を chrome.storage に移すこと（B12 の直し方）は，別に扱う．auth-totp-register.js の分は，S3 の修正（[fix/totp-pending-in-background](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-pending-in-background)）で登録補助が sessionStorage を使わなくなるので，起きなくなる（2026-11-01 に，`totp-register` の既知の入力で確かめた）．
+- 対応: 埋まりうる Web Storage への書き込みで例外を受け，書けないまま処理を続ける（[fix/storage-full](https://github.com/yumakakei/kulms-extension/tree/fix/storage-full)）．ツールの設定とサイドバーの幅は，埋まった localStorage には保存されない．状態を chrome.storage に移すこと（B12 の直し方）は，別に扱う．auth-totp-register.js の分は，S3 の修正（[fix/totp-pending-in-background](https://github.com/yumakakei/kulms-extension/tree/fix/totp-pending-in-background)）で登録補助が sessionStorage を使わなくなるので，起きなくなる（2026-11-01 に，`totp-register` の既知の入力で確かめた）．
 - テスト: `fuzz/known/sidebar/B23-storage-full`，`fuzz/known/submission/B23-session-full`，`fuzz/known/totp-register/B23-session-full`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/assignments.test.mjs` の「B23」（課題パネル）．
 
 ### B24
@@ -560,7 +560,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 値が自らを持つ（循環する）と，`JSON.stringify()` は TypeError を投げるが，Chrome の V8 は，replacer も space も無い呼び出しを速い道で書き出し，循環をそのループの 20 万回ごとにしか調べない [[V8JSON]](#参考文献)．それまでの間，同じ値を書き出し続けるので，投げるまでの時間とメモリは，値の文字列の長さに比例して大きくなる．`submissionId` が自らである提出（鍵と値を合わせて 100 字ほど）では，Edge 155 で 82〜101 ms かかり，Node 26 では同じ値でヒープの外に 115 MiB を使った．ページは自らのオブジェクトでこれを起こせるので，害はそのページに留まる．
 - 根拠: ファズ対象 `grading-bridge`（2026-10-14 に加えた）が見つけた．循環の形は，2026-10-15 の毎日のファジング（38802566900）で，ハーネスが V8 の速い道を通ったために，対象のプロセスが 13 GB を使って止められたことから調べた（ハーネスは速い道を使わないようにした．「fuzz リポジトリの仕組み」の仕事量）．
 - 直し方: 求めの処理全体で例外を受け，受けたら空の一覧で答える．提出は 1 件ずつ読み，読めないものは捨てる．ID，名前，日時は文字列のときだけ使い，ほかは空にする（ID が空の提出は捨てる）．求めの ID も文字列のときだけ受ける．
-- 対応: 上のとおりに直し，ID は有限の数も文字列にして受ける（[fix/grading-bridge-values](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-bridge-values)．P7 と同じブランチ）．
+- 対応: 上のとおりに直し，ID は有限の数も文字列にして受ける（[fix/grading-bridge-values](https://github.com/yumakakei/kulms-extension/tree/fix/grading-bridge-values)．P7 と同じブランチ）．
 - テスト: `fuzz/known/grading-bridge/B24-getter-throws`，`B24-id-not-a-string`，`B24-submission-holds-itself`（`tests/fuzz-inputs.test.mjs` が todo として流す）．
 
 ### B25
@@ -568,9 +568,9 @@ specification: the GNU General Public License, version 3 or any later version
 
 - 場所: [src/assignments.js:2909-2925](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/assignments.js#L2909-L2925)（キャッシュの読み込み），[:462-466](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/assignments.js#L462-L466)（`isSubmitted()`），[popup.js:313-360](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/popup.js#L313-L360)（`render()`），[:87-91](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/popup.js#L87-L91)（`isSubmitted()`），[:93-96](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/popup.js#L93-L96)（`getCheckedKey()`）
 - 何が起きるか: 課題パネルと popup は，`chrome.storage.local` [[ChromeStorage]](#参考文献) の課題のキャッシュ（`kulms-assignments`）を，拡張自身が書いた形であるものとして読む．課題の一覧（`assignments`）が配列でない値（文字列やオブジェクト）であれば `forEach` や `filter` の呼び出しで，項目に null などのオブジェクトでない値があればその項目のプロパティの読み取りで，状態（`status`）が文字列でない真の値であれば `isSubmitted()` の `toLowerCase()` の呼び出しで，TypeError になる．表示や連結，比較に使う欄（科目名，科目の ID，名前，ID，期限，締め切り．popup では URL も）に，文字列や数にできない値（JSON が返す，自分の `toString` を持つオブジェクト）があっても，TypeError になる．課題パネルは例外を捕まえて警告するのみで一覧を描かず，popup では例外が設定の読み込みの後の Promise の中で起き，誰も受けないため，一覧は空のまま残る．値は拡張自身のストレージから来るが，旧版との互換，ストレージの破損，将来の同期（B17 と同様）で 1 件でも壊れると，課題パネルではキャッシュの有効期間（既定で 2 分）が過ぎて取り直すまで，popup では content script がキャッシュを書き直すまで，一覧を表示できない．
-- 根拠: ファズ対象 `popup`（2026-10-14 に加えた）が見つけた．課題パネルでも同じ 3 通りの値で止まることを確かめた．欄の値は，2026-10-14 の毎日のファジング（[run 38636298848](https://github.com/yumasansansan/kulms-extension-fuzz/actions/runs/38636298848)）で，`popup` が，締め切りが `{ toString: 0 }` の課題で見つけた．どの欄で止まるかは，欄ごとに確かめた（課題パネルは URL を除く 7 つ，popup は 8 つ）．
+- 根拠: ファズ対象 `popup`（2026-10-14 に加えた）が見つけた．課題パネルでも同じ 3 通りの値で止まることを確かめた．欄の値は，2026-10-14 の毎日のファジング（[run 38636298848](https://github.com/yumakakei/kulms-extension-fuzz/actions/runs/38636298848)）で，`popup` が，締め切りが `{ toString: 0 }` の課題で見つけた．どの欄で止まるかは，欄ごとに確かめた（課題パネルは URL を除く 7 つ，popup は 8 つ）．
 - 直し方: キャッシュの一覧が配列でなければ空の一覧とみなし，オブジェクトである項目のみを受ける．`status` など文字列であるべき項目は，文字列でなければ空文字列とみなす．
-- 対応: キャッシュを読む箇所（課題パネルの `loadCache()` と `loadStaleCache()`，popup の `render()`）で形を整える `normalizeCache()` を加えた（[fix/cache-shape](https://github.com/yumasansansan/kulms-extension/tree/fix/cache-shape)）．`normalizeCache()` は，文字列であるべき欄と時刻の欄も正すので，欄に文字列や数にできない値がある形も直る（2026-10-15 に確かめた）．
+- 対応: キャッシュを読む箇所（課題パネルの `loadCache()` と `loadStaleCache()`，popup の `render()`）で形を整える `normalizeCache()` を加えた（[fix/cache-shape](https://github.com/yumakakei/kulms-extension/tree/fix/cache-shape)）．`normalizeCache()` は，文字列であるべき欄と時刻の欄も正すので，欄に文字列や数にできない値がある形も直る（2026-10-15 に確かめた）．
 - テスト: `fuzz/known/popup/B25-assignments-not-a-list` と `B25-close-time-object`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/assignments.test.mjs` の「B25」の 4 件（配列でない一覧と，欄に文字列や数にできない値．それぞれ課題パネルと popup）．
 
 ### B26
@@ -580,7 +580,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: TA 採点支援は，採点の一覧の表を読むとき，行が状態の列にセルを持つことだけを確かめ，提出日時の列のセル（`cells[submitColIdx]`）を，その行に有るかどうかを確かめずに読む．提出日時の列より少ないセルの行（`colspan` でセルをまとめた行など）があると TypeError になり，その表の状態の読み取りとアイコンの付与が止まる．ページの表は，起動時の Promise の中と，DOM の変化に応じて読み直す `requestAnimationFrame` の中で読まれ，どちらでも例外は誰にも受けられない．取得した一覧のページでは例外は捕まえられるが，その一覧から状態を得られない．
 - 根拠: ファズ対象 `grading-pages`（2026-10-14 に加えた）が，最初の 1 分で見つけた．
 - 直し方: 提出日時の列にセルが無い行では，提出日時を空とする．
-- 対応: そのようにした（[fix/grading-list-short-rows](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-list-short-rows)）．
+- 対応: そのようにした（[fix/grading-list-short-rows](https://github.com/yumakakei/kulms-extension/tree/fix/grading-list-short-rows)）．
 - テスト: `fuzz/known/grading-pages/B26-row-short-of-submit-column`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/grading-ta.test.mjs` の「B26」．
 
 ### B27
@@ -590,7 +590,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: 上部のピン留めバーは，サイドバーのピン留めした科目のリンクを写して項目を作る．科目の行のクリックでツールを開く設定が有効なとき，項目のクリックはリンクへの移動を止め，リンクの URL からサイト ID を取り出して，その科目のツールの一覧（ドロップダウン）を開く．取り出した ID は，`decodeURIComponent()` で例外を受けずにデコードする．ID に，後に 2 桁の 16 進数が続かない `%` や，UTF-8 にならないバイトの並び（`%E0%A4` など）があると，URIError になる [[ECMA-262]](#参考文献)．URL の解析はそのような `%` をそのまま残す [[URL]](#参考文献) ため，ページのリンクにあれば項目のリンクにも残る．このとき，ドロップダウンは開かず，移動も止めたままなので，クリックは何も起こさない．例外はクリックの処理の中で受けられず，ページのコンソールと `window.onerror` に出る．Sakai が作るサイト ID（UUID や，KULMS の `2026-110-1001-000` の形）には `%` が無いため，通常のページでは起きない．
 - 根拠: 2026-10-16 の毎日のファジング（38959386385）で，ファズ対象 `sidebar` が，ID に `%E0%A4%A` を含む科目で見つけた．上流の v1.22.0（`2f7c918`）にも同じコードがある．
 - 直し方: デコードできないときは，元の文字列を ID として使う（B16 と同じ）．
-- 対応: そのようにした（[fix/top-favbar-site-id](https://github.com/yumasansansan/kulms-extension/tree/fix/top-favbar-site-id)）．
+- 対応: そのようにした（[fix/top-favbar-site-id](https://github.com/yumakakei/kulms-extension/tree/fix/top-favbar-site-id)）．
 - テスト: `fuzz/known/sidebar/B27-malformed-percent-site`（ID の末尾が `%` の科目．`tests/fuzz-inputs.test.mjs` が todo として流す）．
 
 ### B28
@@ -603,7 +603,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 一方，規則そのものは書き換えられない．規則は，要素が文書につながった時点のテキストで一度だけ解析され，後からテキストを書き換えても効かない．要素を外せば解除されるが，先読みが止まるだけである．ページのスクリプトは，拡張が無くても自分で規則を入れられる．
 - 根拠: 読解（Sakai の振る舞いはソースを読んだ結果であり，実際の KULMS では確かめていない）．規則がツールのリンクと，差し込んだ同じ ID の要素の中のリンクに当たることは，HTML 標準の規則の読み方 [[HTML]](#参考文献) と URL パターン [[URLPattern]](#参考文献) をハーネスに写して確かめた（`tests/prerender.test.mjs` の「B28」）．
 - 直し方: 先読みを，科目のトップ（`/portal/site/<サイト>` で，その後にパスの無いもの）へのリンクに限り，tool-reset と page-reset を含む URL を除く．条件を ID の選択子だけに頼らない（拡張が作ったピン留め上部バーの項目に印を付けて選ぶなど）．
-- 対応: 先読みを，科目のトップ（URL パターン `/portal/site/:site`）へのリンクに限った．B29 の修正で，先読みは利用者がリンクを押し始めてからになるので，ページに同じ ID の要素を置かれても，その中のリンクは押されるまで先読みされない．そのため，ID の選択子に頼ることの副作用は，実際の訪問と変わらない（[fix/prerender-side-effects](https://github.com/yumasansansan/kulms-extension/tree/fix/prerender-side-effects)．B29 と同じブランチ）．
+- 対応: 先読みを，科目のトップ（URL パターン `/portal/site/:site`）へのリンクに限った．B29 の修正で，先読みは利用者がリンクを押し始めてからになるので，ページに同じ ID の要素を置かれても，その中のリンクは押されるまで先読みされない．そのため，ID の選択子に頼ることの副作用は，実際の訪問と変わらない（[fix/prerender-side-effects](https://github.com/yumakakei/kulms-extension/tree/fix/prerender-side-effects)．B29 と同じブランチ）．
 - テスト: `tests/prerender.test.mjs` の「B28」（todo）．
 
 ### B29
@@ -613,7 +613,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: 先読みは，利用者がリンクを開く前に，そのページをサーバーから取得し，ページのスクリプトまで動かす．Sakai は，サイトのページを描くときにその利用者の在席を始め（`pres.begin` の事象），統計ツール（SiteStats）はそれを「サイト訪問」として数える [[SakaiSiteHandler]](#参考文献)，[[SakaiPresence]](#参考文献)，[[SakaiStats]](#参考文献)．在席の時間切れまでの間は，同じ科目で 2 度は記録されない．そのため，サイドバーや上部バーの科目にマウスを約 200 ms 乗せただけで，開いていない科目への訪問が記録され，教員が見る訪問者数や在席の表示が実際と違うものになる．ページを開いた時点でサーバーの状態を変えるほかのページでも同じであり，B28 のツールの初期化もその一つである．先読みのたびにサイトのページ全体を描かせるので，サーバーの負荷も増える．
 - 根拠: 読解（Sakai のソース）．規則の eagerness が moderate であることは，`tests/prerender.test.mjs` の「B29」で確かめた．
 - 直し方: eagerness を conservative にし，利用者がリンクを押し始めた時点（pointerdown）で先読みさせる．開く直前なので，記録は実際の訪問と変わらない．
-- 対応: そのようにした（[fix/prerender-side-effects](https://github.com/yumasansansan/kulms-extension/tree/fix/prerender-side-effects)．B28 と同じブランチ）．設定の説明，README，ストアの説明，ランディングページを，新しい動作に合わせた．PR で相談する点：先読みが始まるのが押し始めてからになるので，マウスを乗せた時点で始めていたこれまでより，表示が速くなる分は小さくなる．
+- 対応: そのようにした（[fix/prerender-side-effects](https://github.com/yumakakei/kulms-extension/tree/fix/prerender-side-effects)．B28 と同じブランチ）．設定の説明，README，ストアの説明，ランディングページを，新しい動作に合わせた．PR で相談する点：先読みが始まるのが押し始めてからになるので，マウスを乗せた時点で始めていたこれまでより，表示が速くなる分は小さくなる．
 - テスト: `tests/prerender.test.mjs` の「B29」（todo）．
 
 ### B30
@@ -627,7 +627,7 @@ specification: the GNU General Public License, version 3 or any later version
   - いずれも，この形の項目を書くのはページのスクリプトであり，拡張自身は書かない．影響は，キャッシュの件数と，次に開いたときにキャッシュから表示できるかに限られる．
 - 根拠: 2026-10-20 の CI（39404471638，39437098916）と毎日のファジング（39495354410）で，ファズ対象 `resources` が，テキストが `null` の項目で見つけた．比較関数の TypeError は，項目を，保存したばかりのものを含めて 21 件置いた入力で確かめた（20 件では並べ替えに至らず，起きない）．NaN の場合は，上の V8 の試行による．
 - 直し方: `JSON.parse()` の結果がオブジェクトであり，その `savedAt` が有限の数であるときに限りその値を使い，それ以外は 0 とする．S14 の直し方（キャッシュを `chrome.storage.local` に置く）をとれば，ページのスクリプトは項目を書けなくなるが，ストレージの破損や旧版との互換に備えて，同じ確かめは要る（B25 と同様）．
-- 対応: そのようにした（[fix/tree-cache-prune](https://github.com/yumasansansan/kulms-extension/tree/fix/tree-cache-prune)）．
+- 対応: そのようにした（[fix/tree-cache-prune](https://github.com/yumakakei/kulms-extension/tree/fix/tree-cache-prune)）．
 - テスト: `fuzz/known/resources/B30-cache-entry-null` と `B30-saved-at-unconvertible`（`tests/fuzz-inputs.test.mjs` が todo として流す）．
 
 ### B31
@@ -638,7 +638,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 2026-10-28 に，実際の画面（`app=qrsecret&st=ga`）を Microsoft Edge 156（Chromium 156）で開いたとき，QR の読み取りがシークレットを得られず，この経路でエラーが出た（「Running the JavaScript URL violates the following Content Security Policy directive 'script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' ...'」）．QR を `<img>` から読めなかった理由は確かめていない．その画面は，ワンタイムパスワードの再設定の途中にしか出ないためである．
 - 根拠: 上の，実際の画面での観察．ハーネスに，拡張のコードが始めた `javascript:` の URL への移動を Chrome と同じく拒んで報告するモデルを加え，同じ形のページで再現した．
 - 直し方: リンクを押すときは，ページのクリック処理は動かしたまま，既定の動作（移動）を取り消す．
-- 対応: そのようにした（[fix/totp-register-fallback](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-register-fallback)）．
+- 対応: そのようにした（[fix/totp-register-fallback](https://github.com/yumakakei/kulms-extension/tree/fix/totp-register-fallback)）．
 - テスト: `fuzz/known/totp-register/B31-text-link-javascript`（`tests/fuzz-inputs.test.mjs` が todo として流す）．シードの `seeds/totp-register/registration` も同じ形のページである．
 
 ### B32
@@ -651,7 +651,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 時刻が数にならない値（文字列や，`toString` を自分に持たないオブジェクト）では，引き算は NaN になり，返却からの時間の判定が偽になるだけで，止まらない．拡張自身は時刻を `Date.now()` の数で書くので，この形の項目を書くのはページのスクリプトである．
 - 根拠: 2026-10-28 の CI（40626078453）での `grading-pages` の失敗（B18）を調べる中で，同じ警告に至る別の経路として，コードを読んで見つけた．`mergeStatusCache()` を直接呼ぶテストと，ファズ対象 `grading-pages` の入力（下の既知の入力）で再現した．B18 を直したブランチ（fix/grading-ta-input）の拡張でも，この入力は止まる．
 - 直し方: 項目の時刻は，有限の数であるときに限りその値を使い，それ以外は 0（最も古い）とする．置いた状態は，ほかの欄も含めて，拡張が書く形に揃えてから使う（B25 の `normalizeCache()` と同様）．状態を拡張のストレージ（`chrome.storage`）に置けば，ページのスクリプトは書けなくなるが（B12 と S14 の直し方と同じ），ストレージの破損に備えて，同じ確かめは要る．
-- 対応: 項目の時刻は，数であるときに限りその値を使い，それ以外は 0 とみなすようにした（[fix/grading-cache-time](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-cache-time)）．有限でない数（JSON は `1e400` を Infinity として返す）は，返却からの時間の比較が偽になるので，返却した状態として残らない．ほかの欄は，比較と JSON への書き出しにしか使われず，止まらないため，揃えていない．
+- 対応: 項目の時刻は，数であるときに限りその値を使い，それ以外は 0 とみなすようにした（[fix/grading-cache-time](https://github.com/yumakakei/kulms-extension/tree/fix/grading-cache-time)）．有限でない数（JSON は `1e400` を Infinity として返す）は，返却からの時間の比較が偽になるので，返却した状態として残らない．ほかの欄は，比較と JSON への書き出しにしか使われず，止まらないため，揃えていない．
 - テスト: `fuzz/known/grading-pages/B32-cached-at-unconvertible`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/grading-ta.test.mjs` の「B32」（自分の `toString` を持つオブジェクト，それを含む配列，数でない文字列の時刻）．時刻が有限の数でなければ 0 とみなす仮の修正を当てた拡張では，どちらも通ることを確かめた．
 
 ### B33
@@ -665,7 +665,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 拡張のどの部分も，文字列でないシークレットは送らない．起きるのは形の崩れたメッセージのときであり，S7 と同じ種類である（S7 の修正の #84 は，TOTP の処理には及んでいない）．保存してあったシークレットが消えたり置き換わったりすると，ログインのコードの自動入力が止まり，ワンタイムパスワードの再設定が要る．
 - 根拠: ファズ対象 `background-message` が，2026-11-29 の毎日のファジング（46322624408）で，シークレットが自分の `toString` を持つオブジェクトであるメッセージで見つけた．保存される値は，ハーネスで型ごとにメッセージを送って確かめた（2026-12-06）．
 - 直し方: `kulms-totp-save` は，`secret` が文字列であるときに限り保存し，それ以外はエラーで答えて，保存してあるものを変えない．S6 の直し方（コードを作れないシークレットを保存しない）を background でも行えば，空文字列などもあわせて防げる．
-- 対応: 保存するのは空でない文字列に限り，それ以外はエラーで答えて，保存してあるものを変えないようにした（[fix/totp-save-string](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-save-string)）．空文字列も，シークレットを消すことになるので受けない．シークレットの形（Base32 であること）は確かめず，S6 の修正に任せる．
+- 対応: 保存するのは空でない文字列に限り，それ以外はエラーで答えて，保存してあるものを変えないようにした（[fix/totp-save-string](https://github.com/yumakakei/kulms-extension/tree/fix/totp-save-string)）．空文字列も，シークレットを消すことになるので受けない．シークレットの形（Base32 であること）は確かめず，S6 の修正に任せる．
 - テスト: `fuzz/known/background-message/B33-secret-unconvertible`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/totp.test.mjs` の「B33」（無い，null，数，真偽値，オブジェクト，配列，文字列にできないオブジェクトのいずれも保存せず，保存してあるシークレットを残すこと）．
 
 ## 速度・負荷
@@ -694,7 +694,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: `expandAllFolders()` は，閉じたフォルダの先頭を 1 つずつ開く．そのたびにページ全体を POST で取り直し，一覧の tbody を丸ごと置き換えて，置き換えた一覧全体から次の閉じたフォルダを探す．どのフォルダを要求したかを記録していないため，サーバーの答えがまだそのフォルダを閉じたまま示していると（開けなかったときなど），同じフォルダを 30 回まで要求し直す．フォルダが多いと，POST のたびに一覧全体を解析し直すので，仕事は一覧の大きさの最大 30 倍になる．v1.22.0 は，先に Sakai の「すべて展開」（doExpandall）を 1 回送り，それでも閉じたフォルダが残ると，1 つずつ開く．この 1 つずつ開く処理は変わっておらず，答えがフォルダを閉じたまま示すと，同じフォルダを 30 回まで要求し直す．
 - 根拠: 読解．ファズ対象 `resources` が，答えがフォルダを閉じたまま示す入力で，同じ POST を 30 回送り，一覧を 30 回解析し直すのを見つけた（2026-10-14．1 回 19,309 歩で，入力 250 単位の線形の上限 605,692 歩を超えた）．対象は，利用者が何も操作しないうちに拡張が同じフォルダを 2 度要求した場合に失敗とする．v1.22.0 でも，既知の入力は 29 回の求め直しで止まる（2026-10-20）．
 - 直し方: Sakai の `/direct/content/site/{siteId}.json` なら，ツリー全体を 1 回で取れるはず（KULMS で使えるかは要確認）．それを取得して拡張の側で描画する．現在の設計を保つ場合は，要求したフォルダ（collectionId）を記録し，同じフォルダを 2 度は要求しない．
-- 対応: 要求したフォルダを記録し，まだ要求していない閉じたフォルダのみを開くようにした（[fix/expand-folders-once](https://github.com/yumasansansan/kulms-extension/tree/fix/expand-folders-once)）．2026-10-20 に，ブランチを v1.22.0 の上に作り直し，同じ修正を，一括展開の後の 1 つずつ開く処理に当て直した．ツリー全体を 1 回で取る方法は，上流 Issue で扱う．
+- 対応: 要求したフォルダを記録し，まだ要求していない閉じたフォルダのみを開くようにした（[fix/expand-folders-once](https://github.com/yumakakei/kulms-extension/tree/fix/expand-folders-once)）．2026-10-20 に，ブランチを v1.22.0 の上に作り直し，同じ修正を，一括展開の後の 1 つずつ開く処理に当て直した．ツリー全体を 1 回で取る方法は，上流 Issue で扱う．
 - テスト: `fuzz/known/resources/P2-folder-stays-closed`（`tests/fuzz-inputs.test.mjs` が todo として流す）．
 
 ### P3
@@ -713,7 +713,7 @@ specification: the GNU General Public License, version 3 or any later version
 
 - 場所: [manifest.json:29-33](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/manifest.json#L29-L33)（jsQR 256KB を auth.iimc の全ページに），[:54-58](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/manifest.json#L54-L58)（qrcode-gen 56KB を LMS の全ページに）
 - 直し方: `include_globs` で範囲を絞るか，必要になったときに `chrome.scripting` で注入する．
-- 対応: jsQR は，TOTP の登録補助が QR を読む `app=qrsecret` のページでしか使わないので，別の組に分けて `include_globs` でそのページにだけ注入する（[fix/jsqr-where-read](https://github.com/yumasansansan/kulms-extension/tree/fix/jsqr-where-read)）．登録補助は，登録の完了を確かめるため，これまでどおり全ページに注入する．qrcode-gen は課題パネルの中の QR の表示に使い，必要になったときに注入するには `scripting` の権限が必要であるため，残した．
+- 対応: jsQR は，TOTP の登録補助が QR を読む `app=qrsecret` のページでしか使わないので，別の組に分けて `include_globs` でそのページにだけ注入する（[fix/jsqr-where-read](https://github.com/yumakakei/kulms-extension/tree/fix/jsqr-where-read)）．登録補助は，登録の完了を確かめるため，これまでどおり全ページに注入する．qrcode-gen は課題パネルの中の QR の表示に使い，必要になったときに注入するには `scripting` の権限が必要であるため，残した．
 - テスト: `tests/totp.test.mjs` の「P4」（ハーネスは manifest の `include_globs`，`exclude_globs`，`exclude_matches` を Chrome と同じに読む）．
 
 ### P5
@@ -722,7 +722,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 場所: [src/textbooks.js:355-375](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/textbooks.js#L355-L375)．1 科目につき，background で 2〜4 本の HTTP を使う．
 - 直し方: 並列数 2〜3 程度で並行させる（KULASIS への負荷に配慮する）．
 - 根拠: `tests/assignments.test.mjs` の「P5」が，background の KULASIS の検索を保留させ，同時に問い合わせる科目の数を数える．`20d7da3` では 1 科目である．
-- 対応: 問い合わせを同時に 3 科目までにして並行させ，これまでの繰り返しが，科目の順にその結果を待つようにした（一覧の組み立てと取得中の表示は変えない）．KULASIS の検索とシラバスの取得は，クエリーだけで決まる GET であり，サーバー側の状態に頼らないので，並行させても互いに影響しない（[fix/textbooks-parallel](https://github.com/yumasansansan/kulms-extension/tree/fix/textbooks-parallel)．2026-10-14）．B11 の [fix/textbooks-by-site](https://github.com/yumasansansan/kulms-extension/tree/fix/textbooks-by-site) と衝突しないよう，繰り返しの中では結果を受け取る行だけを変えた．両方を合わせた版で，B11 と P5 のテストがどちらも通る．
+- 対応: 問い合わせを同時に 3 科目までにして並行させ，これまでの繰り返しが，科目の順にその結果を待つようにした（一覧の組み立てと取得中の表示は変えない）．KULASIS の検索とシラバスの取得は，クエリーだけで決まる GET であり，サーバー側の状態に頼らないので，並行させても互いに影響しない（[fix/textbooks-parallel](https://github.com/yumakakei/kulms-extension/tree/fix/textbooks-parallel)．2026-10-14）．B11 の [fix/textbooks-by-site](https://github.com/yumakakei/kulms-extension/tree/fix/textbooks-by-site) と衝突しないよう，繰り返しの中では結果を受け取る行だけを変えた．両方を合わせた版で，B11 と P5 のテストがどちらも通る．
 - テスト: `tests/assignments.test.mjs` の「P5」（todo）．
 
 ### P6
@@ -730,7 +730,7 @@ specification: the GNU General Public License, version 3 or any later version
 
 - 場所: [background.js:112-145](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/background.js#L112-L145)．約 2.2 万回のデコードで，Node では約 32ms かかった．
 - ファジング: 表は，Service Worker が起きてから最初の検索で作られ，ハーネスの数え方で約 15.6 万歩になる．検索語によらない一度きりの仕事だが，小さな入力の線形の上限（`background-message` の 11 単位の入力で 96,122 歩）を超える．`background-message` の対象は，最初の入力の前に表を作っておき，どの入力にも数えない（P6 を探すときは，入力ごとに表を消す．下の「ファジングで避けている既知の問題」）．`syllabus-search` の対象は，入力が空のとき（上限の基になる仕事量を数えるとき）にも検索するので，表の仕事はその基に入り，どの入力にも数えない．
-- 対応（一部）: 表を作る処理を，並びを 1 つずつデコードせず，改行で区切って 1 度にデコードするようにした（[fix/sjis-table-fast](https://github.com/yumasansansan/kulms-extension/tree/fix/sjis-table-fast)）．作る表は同じ（9,269 項目，入る順も同じ）で，時間は 17.1 ms から 6.8 ms になった（Node 26.13.0 で，新しいプロセスで 1 度作るときの 9 回の中央値．AC 電源，電源の設定は performance，ほぼ無負荷）．残りの大半は，約 9,300 項目の Map を作る時間である．ハーネスが数える仕事は表の大きさに比例するので変わらず，既知の入力は止まったままである．PR で相談する点：表をあらかじめ作って同梱すれば（約 56 KB．background.js は 27.7 KB），作る時間も仕事も無くなる．
+- 対応（一部）: 表を作る処理を，並びを 1 つずつデコードせず，改行で区切って 1 度にデコードするようにした（[fix/sjis-table-fast](https://github.com/yumakakei/kulms-extension/tree/fix/sjis-table-fast)）．作る表は同じ（9,269 項目，入る順も同じ）で，時間は 17.1 ms から 6.8 ms になった（Node 26.13.0 で，新しいプロセスで 1 度作るときの 9 回の中央値．AC 電源，電源の設定は performance，ほぼ無負荷）．残りの大半は，約 9,300 項目の Map を作る時間である．ハーネスが数える仕事は表の大きさに比例するので変わらず，既知の入力は止まったままである．PR で相談する点：表をあらかじめ作って同梱すれば（約 56 KB．background.js は 27.7 KB），作る時間も仕事も無くなる．
 - テスト: `fuzz/known/background-message/P6-first-search`（`tests/fuzz-inputs.test.mjs` が todo として流す）．
 
 ### P7
@@ -740,7 +740,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: `normalizeSubmissions()` は，`originalSubmissions` が配列でも Map でもなく，`length` が数なら，`Array.from()` で配列にする．`Array.from()` は，値が反復子を持たなければ，要素の有無に関わらず `length` まで反復する [[ECMA-262]](#参考文献) ため，`length` が 2^32 − 2 なら約 43 億回反復し，それより大きければ「Invalid array length」の RangeError になる．`length` を持つ値は，配列もどきに限らず，`length` という名前の数を持つ任意のオブジェクトでも，それを包む Proxy でもよい．Edge 155 で，`length` が 2^25 と 2^31 の Proxy（`has` の罠を持つもの）を置くと，橋渡しはページの主スレッドをそれぞれ 2.9 秒と 7.1 秒ふさぎ，前者には空の一覧を答え，後者では RangeError を投げて答えなかった．値はページのものであるため，ページのスクリプトはいつでもこの状態を作れる（ページが自らを停止させうるのと同様であり，害はそのページに留まる）．Sakai 自身は配列を置くため，通常は発生しない．
 - 根拠: ファズ対象 `grading-bridge`．ハーネスは，配列もどきの長さまで反復する組み込み（`Array.from()` と `%TypedArray%.from()`）を，走る前にその長さで数え，入力の上限を超えるなら走らせずに止める（[harness/costs.mjs](../harness/costs.mjs) の `least`）．ただし Proxy の長さは，読むとページのコードが動くため前もって読まず，ループは数えられないまま最後まで走る．Node 26 では，長さ 2^25 のループは 2.3 秒と 489 MB を使って走り終えた後に上限を超え，2^31 では V8 が約 10 秒と 1.6 GB の後にプロセスごと終わった（"invalid table size"．要素の辞書がそれ以上大きくなれない）．オブジェクトと Proxy の形は，2026-10-15 の毎日のファジング（38718496528）の停止を調べる中で，ファジングの回避が配列もどきだけを見ていたことから見つけた（「ファジングで避けている既知の問題」）．
 - 直し方: 配列と Map だけを受け，ほかは空の一覧とする．
-- 対応: 配列，Map，キーごとのオブジェクトのみを受け，`length` の値は使わない（[fix/grading-bridge-values](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-bridge-values)．B24 と同じブランチ）．
+- 対応: 配列，Map，キーごとのオブジェクトのみを受け，`length` の値は使わない（[fix/grading-bridge-values](https://github.com/yumakakei/kulms-extension/tree/fix/grading-bridge-values)．B24 と同じブランチ）．
 - テスト: `fuzz/known/grading-bridge/P7-array-like-length`，`P7-object-length`，`P7-proxy-length`．
 
 ### P8
@@ -750,7 +750,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: popup と LMS の設定パネルは，TOTP のコードを表示している間，1 秒ごとにコードを作り直す．そのたびに，保存されたシークレットを base32 からデコードし，`crypto.subtle.importKey()` で HMAC の鍵を作る．そのため，1 秒の仕事はシークレットの長さに比例し，表示している時間との積で増える（ハーネスの数え方で，16 字のシークレットで 1 秒に 2,651 歩，4,096 字で 63,341 歩）．通常のシークレット（32 字程度）では無視できる量であるが，保存されたシークレットが長いほど，表示している間の負荷が増える．
 - 根拠: `tests/large.test.mjs` の「P8」（シークレットの長さ n，2n，4n での 1 秒の仕事の伸びの次数が 1.00）．ファズ対象 `popup` で，コードを表示したまま時間を進める入力の仕事を数えて確かめた（2026-10-14）．
 - 直し方: 表示を始めるときに 1 度だけデコードして鍵を作り，毎秒は署名（HMAC の計算）だけを行う．
-- 対応: popup と設定パネルの両方で，そのようにした（[fix/totp-key-once](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-key-once)．2026-10-14）．
+- 対応: popup と設定パネルの両方で，そのようにした（[fix/totp-key-once](https://github.com/yumakakei/kulms-extension/tree/fix/totp-key-once)．2026-10-14）．
 - テスト: `tests/large.test.mjs` の「P8」の 2 件（popup と設定パネル．todo）．
 
 ### P9
@@ -760,7 +760,7 @@ specification: the GNU General Public License, version 3 or any later version
 - 何が起きるか: popup と LMS の設定パネルの QR のボタンは，QR コードの表示と非表示を切り替える．非表示にするときは描いた SVG を消し，表示するときは，background に保存されたシークレットを読み直して（復号を含む），同梱の qrcode-gen で QR コードを作り直す．qrcode-gen は 8 通りのマスクをすべての模様に試して，最良のものを選ぶ．模様の数は QR コードの型番とともに増え，型番は符号化する URI の長さで決まるため，1 回の表示の仕事はシークレットの長さにほぼ比例する（ハーネスの数え方で，1 字で 78.6 万歩，32 字で 101 万歩，256 字で 366 万歩，1,024 字で 1,273 万歩，2,048 字で 2,399 万歩）．表示のたびに作り直すので，仕事は表示の回数との積で増える．通常のシークレット（32 字程度）であれば，数回の表示は問題にならない．
 - 根拠: 2026-10-15 の毎日のファジング（38802566900）で，ファズ対象 `popup` が，数百字のシークレットの QR コードを 7 回表示する入力で，線形のコードの上限を超えた（1,044 単位の入力で，上限を 23 歩超えた）．対象は，QR コードを作る固定の仕事（最短のシークレットの分）を上限に加えていたが，長いシークレットで増える分は入力の仕事として数えていた．
 - 直し方: 作った SVG をシークレットが変わるまで取っておき，表示を切り替えるだけにする（P8 と同じく，1 度作ったものを使い回す）．
-- 対応: 作った QR コードの SVG 要素をシークレットとともに取っておき，表示するときに読んだシークレットが同じなら，作り直さずに付け直す．シークレットは今までどおり表示のたびに読むので，ほかの場所で変えられたときは作り直す（[fix/qr-code-once](https://github.com/yumasansansan/kulms-extension/tree/fix/qr-code-once)．v1.22.0 を基にした．2026-10-20）．
+- 対応: 作った QR コードの SVG 要素をシークレットとともに取っておき，表示するときに読んだシークレットが同じなら，作り直さずに付け直す．シークレットは今までどおり表示のたびに読むので，ほかの場所で変えられたときは作り直す（[fix/qr-code-once](https://github.com/yumakakei/kulms-extension/tree/fix/qr-code-once)．v1.22.0 を基にした．2026-10-20）．
 - テスト: `fuzz/known/popup/P9-qr-shown-again`（512 字のシークレットの QR コードを 5 回表示する．`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/totp.test.mjs` の「P9」の 2 件（popup と設定パネルで，同じシークレットの QR コードを 3 回表示しても `qrcode()` を 1 回しか呼ばず，ほかの場所でシークレットが変わった後は作り直すこと．todo）．
 
 ## 保守性
@@ -769,8 +769,8 @@ specification: the GNU General Public License, version 3 or any later version
 - **M2**: 緊急度・表示形式・提出判定が popup.js と assignments.js に，コース一覧の取得が textbooks.js と assignments.js に重複している．
 - **M3**: テストが無く，CI は PR 時の ESLint だけ．関数が IIFE に閉じており，chrome API と DOM に依存するため，単体ではテストしにくい．
 - **M4**: `safari/KULMS+ Extension/Resources/` がコミットされた複製で，本体から遅れる．`087452e` では `src/assignments.js` と `src/submit-detect.js` が古いままだった．v1.21.1 では，上流が src に揃え（[`97a8746`](https://github.com/Radian0523/kulms-extension/commit/97a87462f3ab2950867ef53c2171713a77a7b3a8)），CONTRIBUTING.md に，`./build.sh safari` で生成される複製であるため直接編集しないよう記した．複製をコミットする形は変わらない．
-- **M5**: 動かないコードがある．[src/textbooks.js:7](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/textbooks.js#L7) は，設定を読み込む前に設定を確かめている．[popup.js:901-917](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/popup.js#L901-L917) の SVG 走査は，作った画像を使っていない．[src/assignments.js:478-496](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/assignments.js#L478-L496) の `getStatusBadgeClass()` と `getStatusLabel()` はどこからも呼ばれず，`isGraded()` はこの 2 つからのみ呼ばれる（2026-10-14．カバレッジで見つけ，呼び出しが無いことをコードで確かめた）． 対応: 3 か所を取り除き，`getStatusLabel()` からのみ使われていた翻訳のキー 3 つ（`statusSubmitted`，`statusGraded`，`statusNotSubmitted`）も en と ja から取り除いた．textbooks.js には，教科書を出すかどうかは設定を読み込んでから assignments.js が決めることを，コメントで残した（[fix/dead-code](https://github.com/yumasansansan/kulms-extension/tree/fix/dead-code)．2026-10-14）．上流の ESLint の警告は 46 件から 42 件に減った．減ったのは，取り除いたコードに対する no-unused-vars の 4 件である．
-- **M6**: 上流の CI の Auto Assign（[.github/workflows/ci.yml:17-31](https://github.com/Radian0523/kulms-extension/blob/20d7da3b9193960a2a1b38f1281e2e12c8155817/.github/workflows/ci.yml#L17-L31)）は，PR が開かれたときに，上流の所有者を担当者として付ける．しかし，フォークからの PR では，`permissions` に `pull-requests: write` を書いても GITHUB_TOKEN は読み取りの権限しか持たない [[GitHubActionsEvents]](#参考文献)．そのため，403（Resource not accessible by integration）で必ず失敗する（[#75](https://github.com/Radian0523/kulms-extension/pull/75)，[#76](https://github.com/Radian0523/kulms-extension/pull/76)，[#77](https://github.com/Radian0523/kulms-extension/pull/77) の記録で確かめた）．PR の内容の検査（ESLint）とは関係しない．直し方は，フォークからの PR ではこのジョブを飛ばすか，担当者を付ける処理を，PR のコードを取り出さない `pull_request_target` のワークフローに分けることである． 対応: 担当者を付ける処理を，`pull_request_target` で動く `auto-assign.yml` に移した．このジョブは PR のコードを取り出さず，実行もせず，PR から届く値をスクリプトに埋め込まないので，信頼できないコードを `pull_request_target` で動かす危険 [[GitHubActionsEvents]](#参考文献) には当たらない．`ci.yml` に残る ESLint のジョブには，読み取りの権限だけを与えた（[fix/auto-assign-forks](https://github.com/yumasansansan/kulms-extension/tree/fix/auto-assign-forks)．2026-10-14）．2026-10-25 に，担当者を，`actions/github-script` ではなく，ランナーにある `gh` で REST API を呼んで付けるようにし（PR の番号などは環境変数で渡す），ジョブに 5 分の時間の上限を付けた．同日に PR を送った（[#79](https://github.com/Radian0523/kulms-extension/pull/79)）．2026-10-27 に上流に取り込まれた（[`67de527`](https://github.com/Radian0523/kulms-extension/commit/67de52714b631ce9ceebe3a39dffa83568ec454c)）．`pull_request_target` は既定のブランチにあるワークフローで動くため，実際の動作は，取り込まれた後に開かれる PR で確かめる．
+- **M5**: 動かないコードがある．[src/textbooks.js:7](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/textbooks.js#L7) は，設定を読み込む前に設定を確かめている．[popup.js:901-917](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/popup.js#L901-L917) の SVG 走査は，作った画像を使っていない．[src/assignments.js:478-496](https://github.com/Radian0523/kulms-extension/blob/087452e33d14c117e6fa584fe3dd4b19f8f9a76c/src/assignments.js#L478-L496) の `getStatusBadgeClass()` と `getStatusLabel()` はどこからも呼ばれず，`isGraded()` はこの 2 つからのみ呼ばれる（2026-10-14．カバレッジで見つけ，呼び出しが無いことをコードで確かめた）． 対応: 3 か所を取り除き，`getStatusLabel()` からのみ使われていた翻訳のキー 3 つ（`statusSubmitted`，`statusGraded`，`statusNotSubmitted`）も en と ja から取り除いた．textbooks.js には，教科書を出すかどうかは設定を読み込んでから assignments.js が決めることを，コメントで残した（[fix/dead-code](https://github.com/yumakakei/kulms-extension/tree/fix/dead-code)．2026-10-14）．上流の ESLint の警告は 46 件から 42 件に減った．減ったのは，取り除いたコードに対する no-unused-vars の 4 件である．
+- **M6**: 上流の CI の Auto Assign（[.github/workflows/ci.yml:17-31](https://github.com/Radian0523/kulms-extension/blob/20d7da3b9193960a2a1b38f1281e2e12c8155817/.github/workflows/ci.yml#L17-L31)）は，PR が開かれたときに，上流の所有者を担当者として付ける．しかし，フォークからの PR では，`permissions` に `pull-requests: write` を書いても GITHUB_TOKEN は読み取りの権限しか持たない [[GitHubActionsEvents]](#参考文献)．そのため，403（Resource not accessible by integration）で必ず失敗する（[#75](https://github.com/Radian0523/kulms-extension/pull/75)，[#76](https://github.com/Radian0523/kulms-extension/pull/76)，[#77](https://github.com/Radian0523/kulms-extension/pull/77) の記録で確かめた）．PR の内容の検査（ESLint）とは関係しない．直し方は，フォークからの PR ではこのジョブを飛ばすか，担当者を付ける処理を，PR のコードを取り出さない `pull_request_target` のワークフローに分けることである． 対応: 担当者を付ける処理を，`pull_request_target` で動く `auto-assign.yml` に移した．このジョブは PR のコードを取り出さず，実行もせず，PR から届く値をスクリプトに埋め込まないので，信頼できないコードを `pull_request_target` で動かす危険 [[GitHubActionsEvents]](#参考文献) には当たらない．`ci.yml` に残る ESLint のジョブには，読み取りの権限だけを与えた（[fix/auto-assign-forks](https://github.com/yumakakei/kulms-extension/tree/fix/auto-assign-forks)．2026-10-14）．2026-10-25 に，担当者を，`actions/github-script` ではなく，ランナーにある `gh` で REST API を呼んで付けるようにし（PR の番号などは環境変数で渡す），ジョブに 5 分の時間の上限を付けた．同日に PR を送った（[#79](https://github.com/Radian0523/kulms-extension/pull/79)）．2026-10-27 に上流に取り込まれた（[`67de527`](https://github.com/Radian0523/kulms-extension/commit/67de52714b631ce9ceebe3a39dffa83568ec454c)）．`pull_request_target` は既定のブランチにあるワークフローで動くため，実際の動作は，取り込まれた後に開かれる PR で確かめる．
 
 ## ドキュメント
 
@@ -781,7 +781,7 @@ specification: the GNU General Public License, version 3 or any later version
   - `docs/privacy.html` は「暗号文は chrome.storage.local に，鍵は IndexedDB に置く」と書いているが，v1.21.0 からはどちらも同じ IndexedDB にある．
   - 鍵が暗号文の隣にあるので，ディスクを読める攻撃者には平文とほぼ同じである．「AES-256-GCM で暗号化」という記述は，実際より強い保護であるかのように読める．
   - 扱うデータはすべて chrome.storage.local にあると書いているが，サイドバーのツール表示設定と幅は LMS のページの localStorage に，パネルの開閉や提出の目印，登録途中の TOTP シークレット（S3）は sessionStorage にある．2段階認証の設定ガイドとセキュリティのページも同じ書き方である．
-- 対応: 3 つのページの保存先の記述を実装に合わせ，鍵が同じ端末にあるので端末のデータを読める人からは守れないことを書いた（[fix/privacy-storage](https://github.com/yumasansansan/kulms-extension/tree/fix/privacy-storage)）．
+- 対応: 3 つのページの保存先の記述を実装に合わせ，鍵が同じ端末にあるので端末のデータを読める人からは守れないことを書いた（[fix/privacy-storage](https://github.com/yumakakei/kulms-extension/tree/fix/privacy-storage)）．
 - ほかの修正との関係: ランディングページの修正（S13，D2〜D8．[#77](https://github.com/Radian0523/kulms-extension/pull/77)）も同じ 3 ページを変えるが，変える行が重ならないため，どちらを先に取り込んでも衝突しない（git merge-tree で確かめた）．両方を合わせた版でも，D2〜D5 と S13 のブラウザでの確認がすべて通った（2026-10-14）．
 
 ### D2
@@ -918,7 +918,7 @@ JS はメモリ安全であるため，ASan や MSan が検出する種類の不
   - プロセスごとの数をスクリプトごとにまとめ，ast-v8-to-istanbul で拡張のコードの構文木に当てて，istanbul [[istanbul]](#参考文献) と同じ単位（文，分岐，関数）で数える．1 度も動かなかったスクリプトは，どこにも届いていないものとして入れる．
   - 数字は判定に使わない．次のテストやファズ対象をどこに向けるかを読むためのもので，結果は，スクリプトごとの表と，届いていない関数の一覧と，1 行ずつ示すページ（istanbul の HTML）にする．V8 は，入ったブロックを最後まで動いたと数えるので，途中で例外を投げた呼び出しの後ろも届いたことになる．
   - [tests/coverage.test.mjs](../tests/coverage.test.mjs) が，すべてのスクリプトで位置の戻し方を確かめ，別のプロセスで実際に数えた回数が，background と窓のどちらでも拡張の関数と文に出ることを確かめる．
-- **CI**（[yumasansansan/ADLplug-Next](https://github.com/yumasansansan/ADLplug-Next) にならう）:
+- **CI**（[yumakakei/ADLplug-Next](https://github.com/yumakakei/ADLplug-Next) にならう）:
   - 素の git でチェックアウトし，submodule も含める．Node と pnpm は，どちらも最新版を（pnpm は npm のレジストリが `latest` とする版を），`ci/setup.sh` が SHA-256 を確かめて入れる．外部の action は，commit で固定した `actions/upload-artifact` だけ．
   - `ci.yml`（push ごと）: Ubuntu と Windows でのテスト，lint（このリポジトリには ESLint のすべての指摘で失敗し，submodule の拡張には DOM XSS と ReDoS のルールを掛けて報告だけする），REUSE，canary と各対象 1 分のファジング，カバレッジの計測．落ちた入力は artifact に残す．カバレッジの計測は，テストと，次の毎日のファジングが引き継ぐコーパス（[ci/carry-over.sh](../ci/carry-over.sh)）を流し，1 行ずつ示すページを artifact に残す．数字では失敗にしないが，コーパスの入力がそのコミットで落ちれば失敗にする（次の毎日のファジングより先に判明する）．
   - `fuzz.yml`（毎日）: 各対象 20 分のファジング．対象ごとに 1 つのジョブとし，すべてのジョブを並べて走らせる．ADLplug-Next は重い対象をそれぞれ別のパートにするが，このリポジトリにはパートごとのビルドが無く，どのコーパスが重くなるかは日によって変わるので，すべての対象をそれぞれのジョブにした（2026-10-14）．コーパスと落ちた入力は対象ごとの artifact で引き継ぎ（分ける前の 1 つの artifact からも取る．[ci/carry-over.sh](../ci/carry-over.sh)），前回落ちた入力を最初に再生する．
@@ -1176,7 +1176,7 @@ S2，S8，S9 の正規表現は，以前は入力を切って避けていた（�
 
 ## このリポジトリの方針
 
-- kulms-extension は fork（[yumasansansan/kulms-extension](https://github.com/yumasansansan/kulms-extension)）を submodule `kulms-extension/` として持つ．修正はこの fork のブランチで行い，上流（[Radian0523/kulms-extension](https://github.com/Radian0523/kulms-extension)）へ PR を出す．
+- kulms-extension は fork（[yumakakei/kulms-extension](https://github.com/yumakakei/kulms-extension)）を submodule `kulms-extension/` として持つ．修正はこの fork のブランチで行い，上流（[Radian0523/kulms-extension](https://github.com/Radian0523/kulms-extension)）へ PR を出す．
 - このリポジトリのパッケージ管理は pnpm で，Node も pnpm も最新版を使う（2026-10-06 の検証は Windows 11 で Node 26.10.0 と pnpm 12.9.1，2026-10-12 の検証は Ubuntu 26.04 で Node 26.11.1 と pnpm 12.11.2，2026-10-20 の検証は Ubuntu 26.10 で Node 26.12.0 と pnpm 12.14.0，2026-11-01 の検証は Ubuntu 26.10 で Node 26.13.0 と pnpm 12.16.1，2026-12-06 の検証は Ubuntu 26.10 で Node 26.14.0 と pnpm 12.26.0）．pnpm の版は `package.json` で固定しない（`packageManager` を書かない）．上流は bun を使うが，このリポジトリでは不要．
 - このリポジトリのファイルは GPL-3.0-or-later とし，ADLplug-Next と同じ形の SPDX ヘッダを各ファイルの先頭に付ける．コメントを書けないファイルは `REUSE.toml` で指定し，REUSE 仕様 [[REUSE]](#参考文献) に適合させる（CI で `reuse lint` を掛ける）．submodule の kulms-extension は上流の MIT のまま．
 
