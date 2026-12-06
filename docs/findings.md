@@ -71,7 +71,7 @@ specification: the GNU General Public License, version 3 or any later version
 | [B30](#b30) | 低 | 授業資料のツリーのキャッシュを 20 件に抑える処理が，項目の形を確かめず，TypeError を捕まえて黙って続ける | ファズ・読解 | 対応中（[fix/tree-cache-prune](https://github.com/yumasansansan/kulms-extension/tree/fix/tree-cache-prune)） | |
 | [B31](#b31) | 低 | TOTP の登録補助が，QR を読めないときに `javascript:` のリンクを押し，拡張の CSP に拒まれてエラーになる | ブラウザ・再現 | 対応中（[fix/totp-register-fallback](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-register-fallback)） | |
 | [B32](#b32) | 低 | TA 採点支援が，ページの sessionStorage に置いた状態の時刻を確かめず，数にできない値で状態の表示を止める | 読解・再現 | 対応中（[fix/grading-cache-time](https://github.com/yumasansansan/kulms-extension/tree/fix/grading-cache-time)） | |
-| [B33](#b33) | 低 | background の TOTP のシークレットの保存が，文字列でない値を文字列にして保存し，文字列にできない値では例外を受けて警告する | ファズ・再現 | 未着手 | |
+| [B33](#b33) | 低 | background の TOTP のシークレットの保存が，文字列でない値を文字列にして保存し，文字列にできない値では例外を受けて警告する | ファズ・再現 | 対応中（[fix/totp-save-string](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-save-string)） | |
 | [P1](#p1) | **高** | 課題取得の N+1 と，タブごとの短い間隔での再取得（LMS への負荷） | 読解 | 未着手 | [#32](https://github.com/Radian0523/kulms-extension/issues/32), [#27](https://github.com/Radian0523/kulms-extension/issues/27) |
 | [P2](#p2) | 中 | フォルダ自動展開が，ページ全体の POST を最大 30 回直列に行い，開かないフォルダを何度も要求し直す | 読解・ファズ | 対応中（一部：[fix/expand-folders-once](https://github.com/yumasansansan/kulms-extension/tree/fix/expand-folders-once)） | [#62](https://github.com/Radian0523/kulms-extension/issues/62) |
 | [P3](#p3) | 中 | `document.body` 全体を監視する MutationObserver が多く，重い | 読解 | 未着手 | |
@@ -665,7 +665,7 @@ specification: the GNU General Public License, version 3 or any later version
   - 拡張のどの部分も，文字列でないシークレットは送らない．起きるのは形の崩れたメッセージのときであり，S7 と同じ種類である（S7 の修正の #84 は，TOTP の処理には及んでいない）．保存してあったシークレットが消えたり置き換わったりすると，ログインのコードの自動入力が止まり，ワンタイムパスワードの再設定が要る．
 - 根拠: ファズ対象 `background-message` が，2026-11-29 の毎日のファジング（46322624408）で，シークレットが自分の `toString` を持つオブジェクトであるメッセージで見つけた．保存される値は，ハーネスで型ごとにメッセージを送って確かめた（2026-12-06）．
 - 直し方: `kulms-totp-save` は，`secret` が文字列であるときに限り保存し，それ以外はエラーで答えて，保存してあるものを変えない．S6 の直し方（コードを作れないシークレットを保存しない）を background でも行えば，空文字列などもあわせて防げる．
-- 対応: 未着手．
+- 対応: 保存するのは空でない文字列に限り，それ以外はエラーで答えて，保存してあるものを変えないようにした（[fix/totp-save-string](https://github.com/yumasansansan/kulms-extension/tree/fix/totp-save-string)）．空文字列も，シークレットを消すことになるので受けない．シークレットの形（Base32 であること）は確かめず，S6 の修正に任せる．
 - テスト: `fuzz/known/background-message/B33-secret-unconvertible`（`tests/fuzz-inputs.test.mjs` が todo として流す）と，`tests/totp.test.mjs` の「B33」（無い，null，数，真偽値，オブジェクト，配列，文字列にできないオブジェクトのいずれも保存せず，保存してあるシークレットを残すこと）．
 
 ## 速度・負荷
@@ -1039,6 +1039,7 @@ S2，S8，S9 の正規表現は，以前は入力を切って避けていた（�
 | fix/syllabus-last-resort（同） | `background-message`，`syllabus-search` | B13 | `tests/background.test.mjs` の B13 のテストが通り，テスト全体も失敗 0 で，新たに通る todo はこの 1 件のみ．各 60 秒（521 回と 3,786 回）で失敗なし．上流の ESLint の警告は変わらない |
 | fix/totp-pending-in-background（同） | `totp-register`，`background-message` | S3 | `tests/totp.test.mjs` の S3 のテストと，`totp-register` の B23 の既知の入力（sessionStorage が埋まっているとき）が通り，テスト全体も失敗 0 で，新たに通る todo はこの 2 件のみ．各 60 秒（494 回と 902 回）で失敗なし．上流の ESLint の警告は変わらない．fix/storage-full（B23）と fix/validate-totp-secret（S6）とは auth-totp-register.js で衝突する（解き方は修正ブランチのコミットメッセージに書いた） |
 | 2026-11-01 の 8 本 | — | — | 上の 7 本と fix/grading-cache-time は，fix/totp-pending-in-background の 2 本を除き，未取り込みの修正ブランチのいずれとも，main と合わせるときに無い衝突を生じない．8 本どうしの 28 組も衝突なく合わさる（`git merge-tree`．コミットの無いブランチは，ステージした内容から作った一時的なコミットで合わせた） |
+| fix/totp-save-string（2026-12-06．`3e98079` を基にした） | `background-message` | B33 | 既知の入力と，毎日のファジング 47582436774 で止まった入力が，探しても通り，60 秒（1,178 回）で失敗なし（時間の判定は外した）．`tests/totp.test.mjs` の B33 のテストが通り，テスト全体も失敗 0 で，新たに通る todo は B33 の 2 件のみ．上流の ESLint の警告は変わらない．未取り込みの修正ブランチ 40 本のいずれとも，main と合わせるときに無い衝突は生じない（ステージした内容から作った一時的なコミットで合わせた） |
 
 段で判定するようにした後のファジング（2026-10-07）:
 
