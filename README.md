@@ -13,10 +13,10 @@ specification: the GNU General Public License, version 3 or any later version
 ブラウザ拡張 [KULMS+](https://github.com/Radian0523/kulms-extension) をテストし，ファジングするためのリポジトリです．拡張本体には手を加えずに submodule として取り込み，このリポジトリのハーネスの上で動かします．
 
 - [docs/findings.md](docs/findings.md)：レビューとファジングで見つかった問題の一覧と，その対応の記録です．
-- [harness/](harness/)：拡張を Node の上で動かすための部品です．偽の chrome API（複数のタブで共有するストレージ，メッセージ，拡張自身のファイル），jsdom によるタブと popup，vm による background，IIFE の内部の関数や変数をテストから使えるようにする仕組み，DOM XSS などを見つける検出器があります．
+- [harness/](harness/)：拡張を Node の上で動かすための部品です．chrome API のモック（複数のタブで共有するストレージ，メッセージ，拡張自身のファイル），jsdom によるタブと popup，vm による background，IIFE の内部の関数や変数をテストから使えるようにする仕組み，DOM XSS などを見つける検出器があります．
 - [tests/](tests/)：node:test のテストです．見つかった問題ごとに，本来あるべき振る舞いを確かめるテストを，todo を付けて置いています．問題が残っている間，そのテストは失敗しますが，テスト全体の結果は失敗になりません．
 - [fuzz/](fuzz/)：Jazzer.js のファズ対象と，そのシード，辞書，既知の問題を起こす入力です．仕組みは [fuzz/README.md](fuzz/README.md) で説明しています．
-- [patches/](patches/)：依存パッケージに当てるパッチです．今は，jsdom の CSS パーサが深い入れ子でスタックをあふれさせる問題を直すパッチがあります．
+- [patches/](patches/)：依存パッケージに当てるパッチです．今は，jsdom の CSS パーサーが深い入れ子でスタックをあふれさせる問題を直すパッチがあります．
 - [ci/](ci/) と [.github/workflows/](.github/workflows/)：CI です．push のたびに，テスト，lint，REUSE の検査，各ファズ対象 1 分のファジング，カバレッジ（テストとファズのコーパスが拡張のコードのどこまで届くか）の計測を行います．また，毎日，各ファズ対象を 20 分ずつファジングします．
 
 ## 使い方

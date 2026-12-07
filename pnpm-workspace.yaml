@@ -22,3 +22,16 @@ packages: []
 # jsdom no longer reads a value by recursion.
 patchedDependencies:
   jsdom@31.0.1: patches/jsdom@31.0.1.patch
+
+# cmake-js, which Jazzer.js depends on only to build its native addon from
+# source, is left out, and with it tar, which nothing else brings in. Its tar
+# (7.x, as cmake-js 8.0.0 requires) has advisories that no tar of 7.x fixes,
+# so Dependabot could not update it. Nothing here runs cmake-js: Jazzer.js
+# ships the addon prebuilt for the platforms CI runs on (prebuilds/ of
+# @jazzer.js/fuzzer), has no install script, and loads neither cmake-js nor
+# tar when it runs. Should a later Jazzer.js need cmake-js to run, the fuzzing
+# and the canary in CI fail at once. The selector names no version of Jazzer.js, so that the
+# removal holds when Jazzer.js moves on: pnpm says nothing of a removal that
+# matches no dependency (warnUnusedOverrides).
+overrides:
+  "@jazzer.js/fuzzer>cmake-js": "-"
