@@ -19,10 +19,13 @@
 # entered (harness/coverage.mjs). The tests run as package.json has them, each
 # test file in a process of its own, and the known inputs each in one of
 # their own beneath it, but for the time of the rungs, which is not looked
-# at: V8's counting slows the code down unevenly, on a runner whose noise
-# nothing has measured, and on 2026-11-01 it made a seed's time grow faster
-# than its counted work (tests/ judge it everywhere else). A target's corpus,
-# with the target's seeds, is
+# at (KULMS_FUZZ_NOISE=Infinity): V8's counting slows the code down unevenly,
+# on a runner whose noise nothing has measured, and on 2026-11-01 it made a
+# seed's time grow faster than its counted work (tests/ judge it everywhere
+# else). The test of how the time is looked at (tests/ladder.test.mjs) looks
+# at it all the same, with the noise measured: its target takes time that
+# grows a whole degree faster than its work. A target's corpus, with the
+# target's seeds, is
 # replayed (fuzz/replay.mjs) with the settings of the fuzzing in CI, where the
 # time of the rungs is not looked at, in lots of a few inputs, each lot in a
 # process of its own, as many lots at once as the machine has room for

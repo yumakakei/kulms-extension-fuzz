@@ -977,6 +977,27 @@ function loadExtensionScripts(browser, context, w) {
   })).observe(w.document, { childList: true, subtree: true });
 }
 
+// The longest URL Chrome takes: url::kMaxURLChars, 2 MiB of the URL's
+// characters as it is serialized (url/url_constants.h of Chromium,
+// https://chromium.googlesource.com/chromium/src/+/main/url/url_constants.h).
+// A longer one does not pass between Chrome's processes: the side that sends
+// it sends no URL, and the side that reads one refuses it
+// (url/mojom/url_gurl_mojom_traits.cc), so no tab is ever at such a URL.
+// openTab() and openBareTab() refuse one (reachable()), and a fuzz target
+// maps an input that makes one to a URL Chrome takes, as it maps a path that
+// is no URL. jsdom could not hold it either: whatwg-url, which reads the URL
+// of its window, makes an array of its code points, which past V8's limit
+// throws RangeError (daily run 47717317613, grading-pages).
+export const MAX_URL_CHARS = 2 * 1024 * 1024;
+
+// Throws for a URL (as it is serialized) longer than Chrome takes, at which
+// no tab can be.
+function reachable(url) {
+  if (typeof url === "string" && url.length > MAX_URL_CHARS) {
+    throw new RangeError(`no tab is ever at a URL of ${url.length} characters, longer than Chrome takes (MAX_URL_CHARS of harness/contexts.mjs): the input is to be mapped to a URL Chrome takes`);
+  }
+}
+
 // A tab at `url` with the page `html`, running the content scripts the
 // manifest gives that URL (or `scripts`, when given), after `prepare(window)`
 // has had its turn. A frame of a tab is opened with `frameOf` set to the
@@ -986,6 +1007,7 @@ function loadExtensionScripts(browser, context, w) {
 // after prepare() and before them, is where a watcher (harness/detectors.mjs)
 // is made that sees that too.
 export function openTab(browser, { url, html = EMPTY_PAGE, net = new Net(), scripts, frameOf = null, prepare, beforeScripts, clock = null } = {}) {
+  reachable(url);
   const top = frameOf ? (frameOf.frameOf || frameOf) : null;
   const context = browser.register({
     kind: "tab",
@@ -1020,6 +1042,7 @@ export function openTab(browser, { url, html = EMPTY_PAGE, net = new Net(), scri
 // its own (context.events.onMessage.addListener()); a message reaches them
 // as values of the harness's realm.
 export function openBareTab(browser, { url, net = new Net() } = {}) {
+  reachable(url);
   const context = browser.register({ kind: "tab", url, net, tabId: browser.nextTabId++, frameId: 0, topUrl: url, frameOf: null });
   context.realm = globalThis;
   context.close = () => browser.unregister(context);

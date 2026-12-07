@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  jsdom@31.0.1: 49505eb460879ddabaa99f9fb6f311497a2da129ce3b1e18ad95dc77711d5872
+
 importers:
 
   .:
@@ -55,7 +58,7 @@ importers:
         version: 3.2.0
       jsdom:
         specifier: 31.0.1
-        version: 31.0.1
+        version: 31.0.1(patch_hash=49505eb460879ddabaa99f9fb6f311497a2da129ce3b1e18ad95dc77711d5872)
       recheck:
         specifier: ^4.6.2
         version: 4.6.2
@@ -1587,7 +1590,7 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
 
-  jsdom@31.0.1:
+  jsdom@31.0.1(patch_hash=49505eb460879ddabaa99f9fb6f311497a2da129ce3b1e18ad95dc77711d5872):
     dependencies:
       '@exodus/bytes': 1.16.0
       bcp-47: 2.1.2

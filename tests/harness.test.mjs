@@ -16,7 +16,7 @@ import v8 from "node:v8";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { Browser, Clock, EXT, Net, contentScriptsFor, exposeInternals, idle, installCanvas, measure, openBackground, openBareTab, openPopup, openTab, read, watch } from "../harness/index.mjs";
+import { Browser, Clock, EXT, MAX_URL_CHARS, Net, contentScriptsFor, exposeInternals, idle, installCanvas, measure, openBackground, openBareTab, openPopup, openTab, read, watch } from "../harness/index.mjs";
 import { beginInput, endInput, uncounted } from "../harness/work.mjs";
 import { speculativeLoads } from "../harness/detectors.mjs";
 import { LMS } from "./lms.mjs";
@@ -224,6 +224,59 @@ test("the CORS check of a redirected or cross-origin response follows the Fetch 
     pageNull: "failed: TypeError",
     pageHttp: "failed: TypeError",
   });
+});
+
+// jsdom 31 reads the blocks and functions of a declaration's value with a call
+// for each level, which overflowed the call stack at some thousands of levels
+// (daily run 47717317613: a setting that popup.js sets as a custom property).
+// CSS Syntax sets no limit, Blink counts the levels in a loop, and CSSOM's
+// setProperty() throws for no value it cannot parse, but returns
+// (https://drafts.csswg.org/cssom/#dom-cssstyledeclaration-setproperty).
+// patches/jsdom@31.0.1.patch keeps the levels on a stack of their own.
+// Without it, setProperty() threw from 5,201 levels of "{" up to 7,297 of
+// "(" on Node's own stack (2026-12-07); the test goes ten times as deep.
+test("a declaration's value whose blocks nest fifty thousand levels deep is read as one three levels deep, as Blink reads it, and throws nothing", (t) => {
+  const browser = new Browser();
+  t.after(() => browser.close());
+  const tab = openTab(browser, { url: `${LMS}/portal`, scripts: [] });
+  const d = tab.document;
+  for (const [open, close] of [["[", "]"], ["(", ")"], ["{", "}"], ["f(", ")"]]) {
+    for (const n of [3, 50000]) {
+      const closed = `${open.repeat(n)}x${close.repeat(n)}`;
+      // A block left open ends where the value does
+      // (https://drafts.csswg.org/css-syntax-3/#consume-simple-block).
+      for (const value of [closed, `${open.repeat(n)}x`]) {
+        const what = `${JSON.stringify(open)} ${n} levels deep${value === closed ? "" : ", left open"}`;
+        const set = d.createElement("div");
+        set.style.setProperty("--v", value);
+        assert.equal(set.style.getPropertyValue("--v"), closed, `setProperty(): ${what}`);
+        set.style.setProperty("color", value);
+        assert.equal(set.style.getPropertyValue("color"), "", `a color: ${what}`);
+        const text = d.createElement("div");
+        text.style.cssText = `--v: ${value}`;
+        assert.equal(text.style.getPropertyValue("--v"), closed, `cssText: ${what}`);
+        const attribute = d.createElement("div");
+        attribute.setAttribute("style", `--v: ${value}`);
+        assert.equal(attribute.style.getPropertyValue("--v"), closed, `the style attribute: ${what}`);
+      }
+    }
+  }
+});
+
+// No tab is ever at a URL longer than Chrome takes (MAX_URL_CHARS of
+// harness/contexts.mjs). whatwg-url, which reads the URL of jsdom's window,
+// threw RangeError for one of 180,487,201 characters (daily run 47717317613,
+// grading-pages).
+test("a tab is opened at a URL as long as Chrome takes, and at none longer", (t) => {
+  const browser = new Browser();
+  t.after(() => browser.close());
+  const site = `${LMS}/portal/site/`;
+  const longest = `${site}${"a".repeat(MAX_URL_CHARS - site.length)}`;
+  assert.equal(longest.length, 2 * 1024 * 1024);
+  assert.equal(openTab(browser, { url: longest, scripts: [] }).window.location.href, longest);
+  assert.equal(openBareTab(browser, { url: longest }).url, longest);
+  assert.throws(() => openTab(browser, { url: `${longest}a`, scripts: [] }), /no tab is ever at a URL of 2097153 characters/);
+  assert.throws(() => openBareTab(browser, { url: `${longest}a` }), /no tab is ever at a URL of 2097153 characters/);
 });
 
 test("innerText is as the HTML Standard defines it for a user agent without CSS: the text content, and line breaks set as <br>", (t) => {

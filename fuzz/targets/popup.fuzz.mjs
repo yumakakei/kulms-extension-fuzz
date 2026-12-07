@@ -45,7 +45,7 @@
 // grows faster than n log n from rung to rung of the input, or passes what
 // linear code does with an input of its size (ladder() and judge() of
 // fuzz/lib.mjs, harness/work.mjs).
-import { Browser, Clock, Net, allow, aside, idle, installCanvas, measure, openBackground, openBareTab, openPopup, openTab, uncounted, watch, work } from "../../harness/index.mjs";
+import { Browser, Clock, MAX_URL_CHARS, Net, allow, aside, idle, installCanvas, measure, openBackground, openBareTab, openPopup, openTab, uncounted, watch, work } from "../../harness/index.mjs";
 import { bytes, calibrate, fail, json, judge, ladder, number, open, provider, seen, string, unconvertible, value, warnings } from "../lib.mjs";
 
 const KEYS = {
@@ -138,15 +138,18 @@ function held(fdp, key) {
 }
 
 // `path` read against `base` as the URL parser reads it (a lone surrogate
-// becomes U+FFFD, as a USVString), or `base` where it is no URL. A path of
-// the LMS that begins with "/" stays on the LMS; any other string may name
-// any URL.
+// becomes U+FFFD, as a USVString), or `base` where it is no URL, or makes one
+// longer than Chrome takes, at which no tab is ever (MAX_URL_CHARS of
+// harness/contexts.mjs). A path of the LMS that begins with "/" stays on the
+// LMS; any other string may name any URL.
 function at(base, path) {
+  let href;
   try {
-    return new URL(path, base).href;
+    href = new URL(path, base).href;
   } catch {
     return base;
   }
+  return href.length > MAX_URL_CHARS ? base : href;
 }
 
 // A tab of the popup's window: its page, and what the content script of the

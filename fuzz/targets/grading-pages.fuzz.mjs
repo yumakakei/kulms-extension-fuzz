@@ -64,7 +64,7 @@
 // grows faster than n log n from rung to rung of the input, or passes what
 // linear code does with an input of its size (ladder() and judge() of
 // fuzz/lib.mjs, harness/work.mjs).
-import { Browser, Clock, Net, idle, openTab, uncounted, watch } from "../../harness/index.mjs";
+import { Browser, Clock, MAX_URL_CHARS, Net, idle, openTab, uncounted, watch } from "../../harness/index.mjs";
 import { LMS } from "../../tests/lms.mjs";
 import { answer, bytes, calibrate, fail, json, judge, ladder, open, provider, seen, string, unconvertible, value, warnings } from "../lib.mjs";
 
@@ -282,13 +282,19 @@ function page(input) {
     "</body></html>";
 }
 
-// A URL of the LMS of `path` as the URL parser reads it, or the LMS's own.
+// A URL of the LMS of `path` as the URL parser reads it, or the LMS's own
+// where `path` is no URL, or makes one longer than Chrome takes, at which no
+// tab is ever (MAX_URL_CHARS of harness/contexts.mjs). The rungs make the
+// path that long: the site is in it twice, and a character the parser
+// percent-encodes takes up to 12 (daily run 47717317613).
 function at(path) {
+  let href;
   try {
-    return new URL(path, LMS).href;
+    href = new URL(path, LMS).href;
   } catch {
     return `${LMS}/`;
   }
+  return href.length > MAX_URL_CHARS ? `${LMS}/` : href;
 }
 
 const browser = new Browser();

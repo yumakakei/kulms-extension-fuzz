@@ -10,3 +10,15 @@
 # command (pnpm update --recursive) also goes into the kulms-extension
 # submodule, whose dependencies are upstream's, locked by bun.
 packages: []
+
+# A patch to jsdom (patches/, under the MIT license as jsdom is). jsdom 31
+# reads the blocks and functions of a CSS value with a call for each level,
+# which overflows the call stack at some thousands of levels; CSS Syntax sets
+# no limit, and Blink counts the levels in a loop. The patch keeps the levels
+# on a stack of its own (tests/harness.test.mjs tests it). The key names the
+# version the patch is for: once jsdom moves on in package.json, pnpm stops
+# on the patch that goes unused (allowUnusedPatches is false by default), and
+# the patch is made anew for the new version with pnpm patch, or dropped once
+# jsdom no longer reads a value by recursion.
+patchedDependencies:
+  jsdom@31.0.1: patches/jsdom@31.0.1.patch

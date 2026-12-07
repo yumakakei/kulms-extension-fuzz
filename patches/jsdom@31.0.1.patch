@@ -1,0 +1,181 @@
+diff --git a/lib/jsdom/living/css/parse/parser.js b/lib/jsdom/living/css/parse/parser.js
+index a128bbe58c113a0f60dd63a7a3b965b2c86636ef..a5246bd8a5acdaf2cf3a46713fbe39972220d687 100644
+--- a/lib/jsdom/living/css/parse/parser.js
++++ b/lib/jsdom/living/css/parse/parser.js
+@@ -1067,77 +1067,84 @@ function parseUnparsedValue(input, context) {
+   let hasArbitrarySubstitution = false;
+   let hasBadToken = false;
+   const tokens = [];
+-  function parseLevel(closingToken) {
+-    const start = tokens.length;
++  // The blocks and functions the value nests, kept on a stack of levels
++  // rather than as calls: a value nests as deeply as its author writes it, and
++  // a call for each level overflows the call stack (RangeError) at some
++  // thousands of levels, where CSS Syntax sets no limit and Blink counts the
++  // levels in a loop (ConsumeUnparsedValue() of css_variable_parser.cc).
++  // When a level ends, the reading goes on as it did where a call of the
++  // recursive parseLevel() returned.
++  function parseLevels() {
++    const levels = [{ closingToken: undefined, start: tokens.length, token: null, isFunction: false }];
+     input.consumeIf(cssValues.isWhitespace);
+-    while (
+-      closingToken
+-        ? !input.atEnd() && !input.peek(cssValues.isDelimiter(closingToken))
+-        : !nodeUtils.isInputAtEnd(node)
+-    ) {
+-      const token = input.next();
+-      const type = token.types[0];
+-
+-      // Bad token preserved to parse a value against a forgiving grammar
++    for (;;) {
++      const level = levels.at(-1);
++      const { closingToken } = level;
+       if (
+-        (!closingToken && cssValues.isDelimiter(["!", ";"], token)) ||
+-        cssValues.isDelimiter(blockModule.closingTokens, token) ||
+-        type === "<bad-string-token>" ||
+-        type === "<bad-url-token>"
++        closingToken
++          ? !input.atEnd() && !input.peek(cssValues.isDelimiter(closingToken))
++          : !nodeUtils.isInputAtEnd(node)
+       ) {
+-        hasBadToken = true;
+-        tokens.push(input.consume());
+-        continue;
+-      }
+-      if (cssValues.isDelimiter(blockModule.openingTokens, token)) {
+-        // Top-level positioned {} block
+-        if (!closingToken && token.value === "{" && !allowPositionedBlock && tokens.length > 0) {
+-          return invalidPositionedBlock;
+-        }
+-        input.consume();
+-        const associatedToken = blockModule.associatedTokens[token.value];
+-        tokens.push(token);
+-        const error = parseLevel(associatedToken);
+-        if (error !== undefined) {
+-          return error;
+-        }
+-        let end = input.consumeIf(cssValues.isDelimiter(associatedToken));
+-        if (!end) {
+-          input.unclosed = true;
+-          end = cssValues.delimiter(associatedToken);
+-        }
+-        tokens.push(end);
++        const token = input.next();
++        const type = token.types[0];
+ 
+-        // Top-level positioned {} block
++        // Bad token preserved to parse a value against a forgiving grammar
+         if (
+-          !closingToken &&
+-          token.value === "{" &&
+-          !allowPositionedBlock &&
+-          !nodeUtils.isInputAtEnd(node)
++          (!closingToken && cssValues.isDelimiter(["!", ";"], token)) ||
++          cssValues.isDelimiter(blockModule.closingTokens, token) ||
++          type === "<bad-string-token>" ||
++          type === "<bad-url-token>"
+         ) {
+-          return invalidPositionedBlock;
+-        }
+-        continue;
+-      }
+-      if (type === "<function-token>") {
+-        const substitution = parseArbitrarySubstitution(input, context);
+-        if (cssValues.isParseErrorInfo(substitution)) {
+-          return substitution;
++          hasBadToken = true;
++          tokens.push(input.consume());
++          continue;
+         }
+-        if (substitution) {
+-          hasArbitrarySubstitution = true;
+-          tokens.push(substitution);
+-          if (cssValues.isWhitespace(input.current)) {
+-            tokens.push(input.current);
++        if (cssValues.isDelimiter(blockModule.openingTokens, token)) {
++          // Top-level positioned {} block
++          if (!closingToken && token.value === "{" && !allowPositionedBlock && tokens.length > 0) {
++            return invalidPositionedBlock;
+           }
++          input.consume();
++          tokens.push(token);
++          levels.push({
++            closingToken: blockModule.associatedTokens[token.value],
++            start: tokens.length,
++            token,
++            isFunction: false,
++          });
++          input.consumeIf(cssValues.isWhitespace);
+           continue;
+         }
+-        input.consume();
+-        tokens.push(token);
+-        const error = parseLevel(")");
+-        if (error !== undefined) {
+-          return error;
++        if (type === "<function-token>") {
++          const substitution = parseArbitrarySubstitution(input, context);
++          if (cssValues.isParseErrorInfo(substitution)) {
++            return substitution;
++          }
++          if (substitution) {
++            hasArbitrarySubstitution = true;
++            tokens.push(substitution);
++            if (cssValues.isWhitespace(input.current)) {
++              tokens.push(input.current);
++            }
++            continue;
++          }
++          input.consume();
++          tokens.push(token);
++          levels.push({ closingToken: ")", start: tokens.length, token, isFunction: true });
++          input.consumeIf(cssValues.isWhitespace);
++          continue;
+         }
++        tokens.push(input.consume());
++        continue;
++      }
++      if (tokens.length > level.start && cssValues.isWhitespace(tokens.at(-1))) {
++        tokens.pop();
++      }
++      levels.pop();
++      if (levels.length === 0) {
++        return undefined;
++      }
++      if (level.isFunction) {
+         let end = input.consumeIf(cssValues.isCloseParen);
+         if (!end) {
+           input.unclosed = true;
+@@ -1146,14 +1153,25 @@ function parseUnparsedValue(input, context) {
+         tokens.push(end);
+         continue;
+       }
+-      tokens.push(input.consume());
+-    }
+-    if (tokens.length > start && cssValues.isWhitespace(tokens.at(-1))) {
+-      tokens.pop();
++      let end = input.consumeIf(cssValues.isDelimiter(closingToken));
++      if (!end) {
++        input.unclosed = true;
++        end = cssValues.delimiter(closingToken);
++      }
++      tokens.push(end);
++
++      // Top-level positioned {} block
++      if (
++        !levels.at(-1).closingToken &&
++        level.token.value === "{" &&
++        !allowPositionedBlock &&
++        !nodeUtils.isInputAtEnd(node)
++      ) {
++        return invalidPositionedBlock;
++      }
+     }
+-    return undefined;
+   }
+-  const error = parseLevel();
++  const error = parseLevels();
+   if (error !== undefined) {
+     return error;
+   }

@@ -41,7 +41,7 @@
 // fails when the extension's work grows faster than n log n from rung to rung
 // of the input, or passes what linear code does with an input of its size
 // (ladder() and judge() of fuzz/lib.mjs, harness/work.mjs).
-import { Browser, aside, idle, installCanvas, openBackground, openTab, uncounted, watch } from "../../harness/index.mjs";
+import { Browser, MAX_URL_CHARS, aside, idle, installCanvas, openBackground, openTab, uncounted, watch } from "../../harness/index.mjs";
 import { bytes, calibrate, cancelFollowing, fail, judge, ladder, open, provider, seen, string, warnings } from "../lib.mjs";
 
 const AUTH = "https://auth.iimc.kyoto-u.ac.jp";
@@ -214,7 +214,10 @@ async function run(data) {
   } catch {
     url = `${AUTH}/`;
   }
-  if (!url.startsWith(`${AUTH}/`)) url = `${AUTH}/`;
+  // A path that leaves the site, or makes a URL longer than Chrome takes, at
+  // which no tab is ever (MAX_URL_CHARS of harness/contexts.mjs), is taken as
+  // one that makes no URL.
+  if (!url.startsWith(`${AUTH}/`) || url.length > MAX_URL_CHARS) url = `${AUTH}/`;
   const kept = uncounted(() => input.pending);
   // The helper does at once, as it starts, all but the making of the code:
   // the watcher and the log are made before it starts (openTab()).

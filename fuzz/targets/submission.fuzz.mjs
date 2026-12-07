@@ -34,7 +34,7 @@
 // when its timeouts do not run out; and when the extension's work grows
 // faster than n log n from rung to rung of the input, or passes what linear
 // code does with an input of its size (ladder() and judge() of fuzz/lib.mjs).
-import { Browser, Clock, Net, idle, openTab, uncounted, watch } from "../../harness/index.mjs";
+import { Browser, Clock, MAX_URL_CHARS, Net, idle, openTab, uncounted, watch } from "../../harness/index.mjs";
 import { LMS } from "../../tests/lms.mjs";
 import { bytes, calibrate, fail, json, jsonText, judge, ladder, open, provider, seen, string, value, warnings } from "../lib.mjs";
 
@@ -239,6 +239,10 @@ async function run(data) {
   } catch {
     url = `${LMS}/portal/site/S/tool/A`;
   }
+  // A site whose URL is longer than Chrome takes, at which no tab is ever
+  // (MAX_URL_CHARS of harness/contexts.mjs), is taken as one that makes no
+  // URL.
+  if (url.length > MAX_URL_CHARS) url = `${LMS}/portal/site/S/tool/A`;
   tab = openTab(browser, { url, html: page(input), scripts: SCRIPTS, clock, net, prepare });
   // jsdom does not follow links nor submit forms: a click that the extension
   // leaves to the browser goes nowhere, as one that is not followed.

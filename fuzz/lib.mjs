@@ -190,9 +190,13 @@ export const TIME_SPAN = 2;
 // be looked at. Measured (docs/findings.md), not derived: the time a step
 // takes is the machine's, and its noise the garbage collector's and the
 // scheduler's. Work the counting misses that grows as the square passes the
-// work's degree by 1. KULMS_FUZZ_NOISE sets the noise for a machine of other
-// noise (Infinity looks at no time, as when the noise is measured).
-export const NOISE = process.env.KULMS_FUZZ_NOISE ? Number(process.env.KULMS_FUZZ_NOISE) : 0.5;
+// work's degree by 1. MEASURED_NOISE is the noise measured; NOISE is the one
+// the rungs are judged with, which KULMS_FUZZ_NOISE sets for a machine of
+// other noise (Infinity looks at no time, as when the noise is measured, and
+// as CI does), and which ladder() is given otherwise where the time must be
+// looked at whatever the machine says (tests/ladder.test.mjs).
+export const MEASURED_NOISE = 0.5;
+export const NOISE = process.env.KULMS_FUZZ_NOISE ? Number(process.env.KULMS_FUZZ_NOISE) : MEASURED_NOISE;
 export const TIME_FLOOR = 0.3;
 
 // A question to the provider, as the bottom rung's are kept: the method, what
@@ -317,8 +321,9 @@ export function judge() {
 // Runs `run`, the target's work for one input, on the rungs of `data` (the
 // head of this section), one after another until the top rung or a failure.
 // `code` is the target's browser (harness/chrome.mjs): the code its contexts
-// loaded is what the input can run.
-export async function ladder(data, run, code) {
+// loaded is what the input can run. The time of the rungs is judged with the
+// noise of the clock `noise` (NOISE unless given).
+export async function ladder(data, run, code, noise = NOISE) {
   browser = code;
   const rungs = [];
   for (;;) {
@@ -327,22 +332,22 @@ export async function ladder(data, run, code) {
     // it, which the browser keeps (an unhandled rejection) where a detector
     // would lay it at this rung's door (harness/detectors.mjs).
     await idle();
-    climb(rungs);
+    climb(rungs, noise);
     const start = performance.now();
     await run(data);
-    if (!landed(rungs, (performance.now() - start) / 1000)) return;
+    if (!landed(rungs, (performance.now() - start) / 1000, noise)) return;
   }
 }
 
 // ladder() for a target whose work for an input is synchronous.
-export function ladderSync(data, run, code) {
+export function ladderSync(data, run, code, noise = NOISE) {
   browser = code;
   const rungs = [];
   for (;;) {
-    climb(rungs);
+    climb(rungs, noise);
     const start = performance.now();
     run(data);
-    if (!landed(rungs, (performance.now() - start) / 1000)) return;
+    if (!landed(rungs, (performance.now() - start) / 1000, noise)) return;
   }
 }
 
@@ -357,8 +362,9 @@ const reads = (x, y) => y.work - x.work >= Math.max(1, y.units - x.units);
 const outweighs = (x) => 2 * repeated * x.m >= x.units;
 
 // Gets the next rung ready: how many times more it repeats a piece, and the
-// work and the time that the rungs below allow it.
-function climb(rungs) {
+// work and the time that the rungs below allow it, with the noise of the
+// clock `noise`.
+function climb(rungs, noise) {
   rung = 2 ** rungs.length;
   rungCap = Infinity;
   rungTime = Infinity;
@@ -377,7 +383,7 @@ function climb(rungs) {
   const [low, high] = [rungs.at(-2 * TIME_SPAN), rungs.at(-TIME_SPAN)];
   const took = high.time - low.time;
   if (took >= TIME_FLOOR) {
-    const growth = 2 ** (TIME_SPAN * (LINEAR + NOISE));
+    const growth = 2 ** (TIME_SPAN * (LINEAR + noise));
     rungTime = high.time + growth * took;
     timeNote = `from ×${low.m} to ×${high.m} the time grew by ${took.toFixed(2)} s, and it may grow ${growth.toFixed(0)} times as much from ×${high.m} to ×${rung}, as work of degree ${LINEAR} at most does, but for the noise of the clock`;
   }
@@ -387,10 +393,10 @@ function climb(rungs) {
 // repeats a piece than the bottom rung, its size, its work and its time.
 const SHOW_RUNGS = Boolean(process.env.KULMS_FUZZ_RUNGS);
 
-// Keeps the rung just run, and compares its time with its work. Whether there
-// is a rung above it: none above the top, and none when the input repeats
-// nothing.
-function landed(rungs, time) {
+// Keeps the rung just run, and compares its time with its work, with the
+// noise of the clock `noise`. Whether there is a rung above it: none above
+// the top, and none when the input repeats nothing.
+function landed(rungs, time, noise) {
   if (asking !== questions.length) {
     fail(`the rung of ×${rung} read the input ${asking} times, the bottom rung ${questions.length} times; every rung must read the input alike, or it is another input (fuzz/lib.mjs)`);
   }
@@ -404,7 +410,7 @@ function landed(rungs, time) {
     const w2 = c.work - b.work;
     if (t1 >= TIME_FLOOR && w1 > 0 && t2 > 0) {
       const faster = (Math.log2(t2 / t1) - Math.log2(Math.max(w2 / w1, 1))) / TIME_SPAN;
-      if (faster > NOISE) {
+      if (faster > noise) {
         fail(`the extension's time grew faster than its counted work, by ${faster.toFixed(2)} degrees: from ×${a.m} to ×${b.m} its rungs added ${t1.toFixed(2)} s and ${w1} steps, from ×${b.m} to ×${c.m} ${t2.toFixed(2)} s and ${w2} steps; time that grows faster than the work is work the counting does not see (harness/costs.mjs, harness/web-costs.mjs)`);
       }
     }

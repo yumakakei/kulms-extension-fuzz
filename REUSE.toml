@@ -8,9 +8,11 @@
 #
 # The copyright holder and license of the files that cannot name them in a
 # comment of their own: package.json, which is JSON, pnpm-lock.yaml, which pnpm
-# writes anew each time, and the inputs of the fuzz targets, which are bytes.
+# writes anew each time, the inputs of the fuzz targets, which are bytes, and
+# the patches to packages, which pnpm writes and applies as they are.
 # Every other file names them at its top. The
-# license text is in LICENSES/ (and in LICENSE, for those who look there).
+# license texts are in LICENSES/ (and the GPL in LICENSE, for those who look
+# there).
 # The kulms-extension submodule is not this repository's: it carries the
 # licensing of its own project, the MIT license, and reuse leaves submodules
 # out.
@@ -33,3 +35,14 @@ path = ["fuzz/seeds/**", "fuzz/regressions/**", "fuzz/known/**", "fuzz/canary/pl
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Yuma Kakei <yumasansansan@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# The patch to jsdom (pnpm-workspace.yaml). A patch is a diff of the package's
+# own file, and carries that file's licensing: jsdom's MIT license
+# (LICENSES/MIT.txt), with the copyright holders of the file it changes, whose
+# CSS implementation jsdom derives from cdoublev/css (jsdom's LICENSE.txt), and
+# of the change.
+[[annotations]]
+path = ["patches/jsdom@31.0.1.patch"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2010 Elijah Insua", "Guillaume Lebas", "2026 Yuma Kakei <yumasansansan@gmail.com>"]
+SPDX-License-Identifier = "MIT"

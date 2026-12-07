@@ -17,7 +17,7 @@
 // than the bottom rung fails as such.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fail, judge, ladder, provider, string } from "../fuzz/lib.mjs";
+import { MEASURED_NOISE, fail, judge, ladder, provider, string } from "../fuzz/lib.mjs";
 import { encode, repeated, string as written } from "../fuzz/encode.mjs";
 import { step, work } from "../harness/work.mjs";
 
@@ -113,7 +113,10 @@ test("work that grows by less than what the rungs add is not read for growth", a
 
 test("time that grows faster than the counted work fails as work the counting does not see", async () => {
   const rungs = [];
-  await assert.rejects(ladder(input(5), target((n) => 10 * n, rungs, (n) => (n * n) / 10), code), /time grew faster than its counted work|time on the rung of ×32 passed/);
+  // With the noise measured, whatever KULMS_FUZZ_NOISE says: where it is
+  // Infinity (the coverage job, ci/coverage.sh) no time is looked at, and
+  // this is the test of how it is looked at.
+  await assert.rejects(ladder(input(5), target((n) => 10 * n, rungs, (n) => (n * n) / 10), code, MEASURED_NOISE), /time grew faster than its counted work|time on the rung of ×32 passed/);
   assert.equal(rungs.length, 6);
 });
 
