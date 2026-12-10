@@ -256,9 +256,12 @@ async function run(data) {
     fail(`a slip of the code: ${line}`);
   }
   // Known: B19, as above: the same slips, as the catch clauses of the fetches
-  // hand them on (harness/detectors.mjs), and those of the quizzes, which the
-  // fetch takes out without a warning.
-  const problems = seen(w).filter((p) => !(open("B19") && /^a slip the extension caught at src\/assignments\.js:\d+ in (?:getCourses|fetchAssignmentsForCourse|fetchQuizzesForCourse) /.test(p)));
+  // hand them on (harness/detectors.mjs); those of the fetch of the quizzes,
+  // which takes the course's quizzes out without a warning; and those of the
+  // search of pages.json for the course's assignment tool, which, without a
+  // warning, gives up at a page or a tool that is not an object and links the
+  // course's assignments to its site's page instead of the tool.
+  const problems = seen(w).filter((p) => !(open("B19") && /^a slip the extension caught at src\/assignments\.js:\d+ in (?:getCourses|fetchAssignmentsForCourse|fetchQuizzesForCourse|fetchAssignmentToolUrl) /.test(p)));
   if (problems.length) fail(problems.join("\n"));
   judge();
 }

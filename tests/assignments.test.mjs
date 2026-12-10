@@ -511,3 +511,24 @@ test("B19: one malformed site in Sakai's list of courses does not take the other
   const names = Array.from(await tab.internals["src/assignments.js"].fetchAllAssignments(), (a) => a.name);
   assert.deepEqual(names, ["レポート1"]);
 });
+
+test("B19: one malformed page or tool in pages.json does not keep the course's assignments from linking to its assignment tool", { todo: "B19: the search of pages.json for the assignment tool gives up at a page or a tool that is not an object, and the assignments link to the course's site instead" }, async (t) => {
+  const json = (body) => ({ headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const tool = { toolId: "sakai.assignment.grades", id: "T1" };
+  // No link to the course's assignment tool in the page's sidebar, so that
+  // the fetch looks for the tool in pages.json.
+  const html = COURSE_PAGE.replace('<li class="nav-item"><a href="/portal/site/C1/tool/ASSIGN"><span>課題</span></a></li>', "");
+  assert.notEqual(html, COURSE_PAGE);
+  for (const pages of [[null, { tools: [tool] }], [{ tools: [null, tool] }]]) {
+    const browser = new Browser();
+    t.after(() => browser.close());
+    const net = new Net()
+      .on(`${LMS}/direct/assignment/site/C1.json`, json({ assignment_collection: [{ title: "レポート1", entityId: "A1", dueTime: due }] }))
+      .on(`${LMS}/direct/sam_pub/context/C1.json`, json({ sam_pub_collection: [] }))
+      .on(`${LMS}/direct/site/C1/pages.json`, json(pages));
+    const tab = openCoursePage(browser, { net, html });
+    await until(() => tab.internals["src/assignments.js"]);
+    const urls = Array.from(await tab.internals["src/assignments.js"].fetchAllAssignments(), (a) => a.url);
+    assert.deepEqual(urls, [`${LMS}/portal/site/C1/tool/T1`], JSON.stringify(pages));
+  }
+});

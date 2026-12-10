@@ -525,6 +525,24 @@ export const INPUTS = [
     },
   },
   {
+    // One course, with no link to its assignment tool in the sidebar the
+    // target builds, and no assignment; its pages.json is [null, a page with
+    // the assignment tool], so that the search for the tool reads the tools
+    // of null.
+    file: "known/assignments/B19-null-page",
+    plan: (w) => {
+      w.int(0, w.remaining, 1); string(w, "C1"); string(w, "線形代数");
+      w.int(0, 7, 1); w.int(0, w.remaining, 0); answer(w); // the course's assignments
+      w.int(0, 7, 1); w.int(0, w.remaining, 0); value(w, undefined); answer(w); // an assignment's submissions
+      w.int(0, 7, 1); w.int(0, w.remaining, 0); answer(w); // the quizzes
+      w.int(0, 7, 0); value(w, [null, { tools: [{ toolId: "sakai.assignment.grades", id: "T1" }] }]); answer(w); // pages.json
+      w.int(0, 7, 1); w.int(0, w.remaining, 0); answer(w); // the sites
+      bytes(w, []); answer(w); // the portal's page
+      w.bool(false); value(w, undefined);
+      value(w, undefined); value(w, undefined);
+    },
+  },
+  {
     // One pinned course whose one tool, 概要, tool-visibility.js shows: the
     // page's clock then runs on, and the reprocessing never ends.
     file: "known/sidebar/B4-every-tool-shown",
